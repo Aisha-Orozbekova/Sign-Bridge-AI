@@ -1,158 +1,43 @@
-# 🍅 Savora — сайт рецептов с интеграцией API
+# SignBridge AI
 
-**Savora** — адаптивный сайт рецептов на **HTML, CSS и чистом JavaScript**.
-На нём можно искать блюда со всего мира, смотреть их по категориям и кухням, открывать полный рецепт с ингредиентами и пошаговой инструкцией и сохранять понравившиеся в избранное. Все данные приходят из бесплатного **TheMealDB API**.
+A two-way translator for people who can't hear or speak. Built by **Hussers Team** for the STEM Youth Innovation Project (Bishkek, 2026–2027).
 
-🔗 **Сайт:** `https://<ваш-ник>.github.io/savora/`
-🎨 **Макет в Figma (Desktop + Mobile):** `<вставьте ссылку на Figma>`
-📊 **Презентация:** `<вставьте ссылку на Google Drive>`
+**Live prototype:** https://aisha-orozbekova.github.io/Sign-Bridge-AI/
 
-| Компьютер (1440px) | Телефон (375px) |
-|---|---|
-| ![Desktop](screenshots/desktop.png) | ![Mobile](screenshots/mobile.png) |
+## What it does
 
-![Окно рецепта](screenshots/recipe-modal.png)
+- **Signs → text and voice.** The camera tracks the hands and recognizes signs, one or two hands at a time. The phone says the sentence out loud.
+- **Speech → subtitles.** The other person talks, and their words appear on the screen (Russian, English, Kyrgyz).
+- **Text → voice.** Type a message and the app speaks it.
+- **Quick phrases** for emergencies: "I need help", "Please call an ambulance".
 
----
+> The current demo uses MediaPipe's built-in gestures as placeholder signs. Next step: train our own model on real signs used in Kyrgyzstan.
 
-## ✨ Возможности
-
-- **Поиск рецептов по названию**: введите «pasta», «curry», «cake» или нажмите на популярный тег.
-- **Рецепт дня**: при каждом заходе показывается случайное блюдо, кнопка **Shuffle** выбирает другое.
-- **Категории**: Beef, Chicken, Dessert, Seafood, Vegan и другие (список загружается из API).
-- **Фильтр по кухням мира**: итальянская, индийская, японская, мексиканская… (выпадающий список тоже из API).
-- **Полный рецепт** в модальном окне:
-  - фото, кухня, категория и теги;
-  - ингредиенты с количеством и **галочками**, чтобы отмечать их во время готовки;
-  - инструкция, разбитая на пронумерованные шаги;
-  - кнопка **Watch video** (ссылка на YouTube из API).
-- **Избранное**: рецепты сохраняются кнопкой ♡ в `localStorage` и остаются после перезагрузки страницы.
-- **Состояния загрузки, «ничего не найдено» и ошибки.**
-- **Адаптивный дизайн** под компьютер, планшет и телефон. На телефоне рецепт открывается снизу, как шторка.
-- Окно рецепта закрывается клавишей `Esc`.
-
-## 🔌 Интеграция с API
-
-**API:** [TheMealDB](https://www.themealdb.com/api.php), бесплатная открытая база рецептов.
-Регистрация не нужна: тестовый ключ `1` уже входит в адрес запроса.
-
-Базовый адрес: `https://www.themealdb.com/api/json/v1/1/`
-
-| Запрос | Что возвращает | Где используется |
-|---|---|---|
-| `search.php?s=pasta` | полные рецепты, название которых совпадает с запросом | поиск, популярные теги |
-| `random.php` | один случайный рецепт | «Рецепт дня» |
-| `categories.php` | список категорий с картинками | карточки категорий |
-| `list.php?a=list` | список всех кухонь | выпадающее меню «Cuisine» |
-| `filter.php?c=Seafood` | краткие данные (id, название, фото) | клик по категории |
-| `filter.php?a=Italian` | краткие данные (id, название, фото) | выбор кухни |
-| `lookup.php?i=52772` | полный рецепт по id | открытие карточки рецепта |
-
-### Как проходят данные
+## How it works
 
 ```
-Действие пользователя → fetch(URL) → ответ в JSON → объект JavaScript → HTML-карточки на странице
+Camera → MediaPipe (21 hand points) → sign model → words → sentence → voice
+Microphone → browser speech recognition → subtitles
+(optional) Phone → Bluetooth → ESP32 bracelet → vibration
 ```
 
-```js
-// 1. Одна функция отправляет все запросы
-async function api(endpoint) {
-  const response = await fetch(`${API}/${endpoint}`);
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.json();           // превращает текст JSON в объект
-}
+## Tech
 
-// 2. Пример: поиск
-const meals = await api("search.php?s=pasta").then(d => d.meals || []);
+- HTML, CSS, JavaScript, hosted on GitHub Pages
+- MediaPipe Tasks Vision (gesture recognizer, runs in the browser)
+- Web Speech API (speech-to-text and text-to-speech)
+- Planned: TensorFlow.js sign model, LLM sentence builder, ESP32 vibration bracelet (Arduino, BLE)
 
-// 3. Отрисовка: каждое блюдо становится карточкой
-grid.innerHTML = meals.map(m => `<article class="card">…${m.strMeal}…</article>`).join("");
-```
+## How to run
 
-Пример JSON-ответа от API (сокращённо):
+Open the live link in Chrome and allow camera access. The camera works only over HTTPS (GitHub Pages) or on localhost.
 
-```json
-{
-  "meals": [
-    {
-      "idMeal": "52982",
-      "strMeal": "Spaghetti alla Carbonara",
-      "strCategory": "Pasta",
-      "strArea": "Italian",
-      "strInstructions": "Put a large saucepan of water on to boil...",
-      "strMealThumb": "https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg",
-      "strYoutube": "https://www.youtube.com/watch?v=_T6jkRvhlkk",
-      "strIngredient1": "Spaghetti",  "strMeasure1": "320g",
-      "strIngredient2": "Egg Yolks",  "strMeasure2": "6",
-      "...": "и так до strIngredient20 / strMeasure20"
-    }
-  ]
-}
-```
+## Team
 
-API хранит ингредиенты в 20 отдельных полях, поэтому функция `parseIngredients()` проходит циклом от 1 до 20 и собирает только заполненные.
-Если ничего не найдено, API возвращает `{"meals": null}`, и сайт показывает сообщение «Nothing found».
+- Orozbekova Aisha
+- Al Havari Abdullah
+- Sharshenbekova Aitumar
+- Imran
+- Ishkan
 
-## 🛠 Технологии
-
-- **HTML5**: семантические теги (`header`, `main`, `section`, `article`), ARIA-атрибуты
-- **CSS3**: Grid, Flexbox, CSS-переменные, медиазапросы, анимации
-- **JavaScript (ES6+)**: `fetch`, `async/await`, `Promise.all`, шаблонные строки, делегирование событий, `localStorage`
-- **Шрифты**: Fraunces + DM Sans (Google Fonts)
-- **Дизайн**: Figma (фреймы 1440px для компьютера и 375px для телефона, переиспользуемые компоненты)
-
-## 📁 Структура проекта
-
-```
-savora/
-├── index.html        # разметка: шапка, hero, категории, сетка рецептов, модальное окно
-├── style.css         # цвета, шрифты, адаптивные брейкпоинты
-├── script.js         # запросы к API, отрисовка, поиск и фильтры, избранное, модальное окно
-├── screenshots/      # картинки для README
-└── README.md
-```
-
-`script.js` разделён на блоки:
-1. **API**: все запросы `fetch`
-2. **Вспомогательные функции**: сообщения, скелетоны загрузки, сохранение избранного
-3. **Отрисовка**: функции, которые превращают данные в HTML
-4. **Действия**: поиск, категория, кухня, избранное, открытие рецепта
-5. **События**: обработчики кликов, отправки формы и клавиатуры
-6. **Запуск**: `init()` загружает всё при открытии страницы
-
-## 🚀 Установка и запуск
-
-Сборщики, пакеты и API-ключи не нужны.
-
-1. Склонируйте репозиторий:
-   ```bash
-   git clone https://github.com/<ваш-ник>/savora.git
-   cd savora
-   ```
-2. Откройте `index.html` в браузере **или** запустите локальный сервер (рекомендуется):
-   - VS Code → установите расширение **Live Server** → правый клик по `index.html` → **Open with Live Server**
-   - или `npx serve .`
-   - или `python -m http.server 5500` и откройте `http://localhost:5500`
-
-## 🌐 Публикация (GitHub Pages)
-
-1. Загрузите проект на GitHub.
-2. В репозитории откройте **Settings → Pages**.
-3. Source: **Deploy from a branch** → Branch: `main`, папка `/ (root)` → **Save**.
-4. Примерно через минуту сайт будет доступен по адресу `https://<ваш-ник>.github.io/savora/`.
-
-## 🎨 Дизайн
-
-Стиль — тёплый «кулинарный журнал»: кремовый фон, томатно-красные акценты, оливковые подписи и заголовки шрифтом с засечками.
-
-| Назначение | Цвет |
-|---|---|
-| Фон | `#FBF6EE` |
-| Текст | `#2B2118` |
-| Акцент (томатный) | `#E4572E` |
-| Подписи (оливковый) | `#3A5A40` |
-| Выделение (горчичный) | `#F2B134` |
-
-## 👤 Автор
-
-**Анварбек** · Веб-программирование · Международный университет Ала-Тоо · 2026
+Mentor: Bekzod
