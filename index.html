@@ -33,6 +33,7 @@ textarea{width:100%;min-height:80px}
 .subs{min-height:90px;font-size:24px;font-weight:600;padding:12px;border-radius:12px;background:light-dark(#eefaf8,#0e2224);margin:10px 0}
 .legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;font-size:14px;color:var(--mute);margin-top:10px}
 .legend b{color:var(--ink)}
+.lh{margin:14px 0 0;font-size:15px}
 .note{font-size:13px;color:var(--mute);margin-top:8px}
 .status{font-size:14px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -41,7 +42,7 @@ textarea{width:100%;min-height:80px}
 <body>
 <header>
   <h1>SignBridge AI</h1>
-  <p>Two-way translator: signs → text and voice, speech → subtitles. MVP prototype.</p>
+  <p>Two-way translator: signs → text and voice, speech → subtitles. MVP prototype with two-hand signs.</p>
 </header>
 <main>
   <section>
@@ -66,8 +67,11 @@ textarea{width:100%;min-height:80px}
       <button class="alt" id="undoBtn">Undo</button>
       <button class="alt" id="clearBtn">Clear</button>
     </div>
+    <h3 class="lh">One hand</h3>
     <div class="legend" id="legend"></div>
-    <p class="note">Demo signs use MediaPipe's built-in gestures. In the real product, our own model trained on Kyrgyz/Russian sign language replaces them. Hold a sign for about 1 second to add it.</p>
+    <h3 class="lh">Two hands together</h3>
+    <div class="legend" id="legend2"></div>
+    <p class="note">Demo signs use MediaPipe's built-in gestures. In the real product, our own model trained on Kyrgyz/Russian sign language replaces them. Hold a sign for about 1 second to add it. "Touch" means the two hands are close to each other.</p>
   </section>
 
   <div style="display:grid;gap:16px;align-content:start">
@@ -108,6 +112,16 @@ const SIGNS = {
   Pointing_Up: { en: "Wait",       ru: "Подождите",    hint: "index up ☝️" },
   ILoveYou:    { en: "I love you", ru: "Я тебя люблю", hint: "🤟" }
 };
+// Two-hand signs: both gestures (any order) + whether the hands must touch.
+const COMBOS = [
+  { a: "Closed_Fist", b: "Open_Palm",   touch: true,  en: "Help me, please",    ru: "Помогите мне, пожалуйста", hint: "fist on open palm ✊+✋" },
+  { a: "Pointing_Up", b: "Pointing_Up", touch: true,  en: "Let's meet",         ru: "Давай встретимся",         hint: "two index fingers meet ☝️+☝️" },
+  { a: "Open_Palm",   b: "Open_Palm",   touch: false, en: "Hello everyone",     ru: "Всем привет",              hint: "two open palms ✋+✋" },
+  { a: "Thumb_Up",    b: "Thumb_Up",    touch: false, en: "Very good",          ru: "Очень хорошо",             hint: "two thumbs up 👍+👍" },
+  { a: "Thumb_Down",  b: "Thumb_Down",  touch: false, en: "Very bad",           ru: "Очень плохо",              hint: "two thumbs down 👎+👎" },
+  { a: "Victory",     b: "Victory",     touch: false, en: "Thank you very much", ru: "Большое спасибо",         hint: "two ✌️+✌️" }
+];
+const TOUCH = 0.18; // max palm-to-palm distance (share of frame) that counts as touching
 const QUICK = [
   { en: "I need help", ru: "Мне нужна помощь" },
   { en: "Please call an ambulance", ru: "Пожалуйста, вызовите скорую" },
@@ -122,6 +136,7 @@ const HOLD = 900, COOLDOWN = 1500;
 
 const lang = () => $("lang").value;
 $("legend").innerHTML = Object.values(SIGNS).map(s => `<span><b>${s.en}</b> — ${s.hint}</span>`).join("");
+$("legend2").innerHTML = COMBOS.map(c => `<span><b>${c.en}</b> — ${c.hint}${c.touch ? ", touching" : ""}</span>`).join("");
 const renderSentence = () => { $("sentence").textContent = words.map(w => w[lang()]).join(" ") };
 $("lang").onchange = () => { renderSentence(); renderQuick(); };
 
@@ -148,7 +163,7 @@ async function loadModel() {
   const files = await v.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
   recognizer = await v.GestureRecognizer.createFromOptions(files, {
     baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task", delegate: "GPU" },
-    runningMode: "VIDEO", numHands: 1
+    runningMode: "VIDEO", numHands: 2
   });
   drawing = { utils: new v.DrawingUtils(ctx), conn: v.GestureRecognizer.HAND_CONNECTIONS };
   $("status").textContent = "Model ready";
@@ -176,18 +191,49 @@ function loop() {
     const now = performance.now();
     const res = recognizer.recognizeForVideo(video, now);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const lm of res.landmarks || []) {
-      drawing.utils.drawConnectors(lm, drawing.conn, { color: "#0e8a7e", lineWidth: 4 });
-      drawing.utils.drawLandmarks(lm, { color: "#7c3aed", radius: 4 });
-    }
-    const g = res.gestures?.[0]?.[0];
-    const name = g && g.score > 0.6 && SIGNS[g.categoryName] ? g.categoryName : null;
-    if (name !== current) { current = name; since = now; }
-    const held = name ? Math.min(1, (now - since) / HOLD) : 0;
+
+    // One entry per detected hand: its gesture and palm centre (landmark 9).
+    const hands = (res.landmarks || []).map((lm, i) => {
+      const g = res.gestures?.[i]?.[0];
+      return { lm, palm: lm[9], gesture: g && g.score > 0.6 ? g.categoryName : null };
+    });
+    // The video is shown mirrored, so the hand with the larger x is on the viewer's left.
+    hands.sort((p, q) => q.palm.x - p.palm.x);
+    const colors = ["#0e8a7e", "#7c3aed"];
+    hands.forEach((h, i) => {
+      drawing.utils.drawConnectors(h.lm, drawing.conn, { color: colors[i], lineWidth: 4 });
+      drawing.utils.drawLandmarks(h.lm, { color: "#ffffff", fillColor: colors[i], radius: 4 });
+    });
+
+    let token = null, label;
+    if (hands.length === 2) {
+      const [L, R] = hands;
+      const dist = Math.hypot(L.palm.x - R.palm.x, L.palm.y - R.palm.y);
+      const touching = dist < TOUCH;
+      // Line between the palms: green when the hands touch.
+      ctx.strokeStyle = touching ? "#22c55e" : "rgba(255,255,255,.6)";
+      ctx.lineWidth = touching ? 8 : 3;
+      ctx.beginPath();
+      ctx.moveTo(L.palm.x * canvas.width, L.palm.y * canvas.height);
+      ctx.lineTo(R.palm.x * canvas.width, R.palm.y * canvas.height);
+      ctx.stroke();
+      const combo = COMBOS.find(c =>
+        ((L.gesture === c.a && R.gesture === c.b) || (L.gesture === c.b && R.gesture === c.a)) &&
+        (!c.touch || touching));
+      const name = g => g ? (SIGNS[g]?.en || g) : "—";
+      label = `Left: ${name(L.gesture)} · Right: ${name(R.gesture)}${touching ? " · touching" : ""}`;
+      if (combo) { token = combo; label = `${combo.en} (two hands)`; }
+    } else if (hands.length === 1) {
+      const g = hands[0].gesture;
+      if (g && SIGNS[g]) { token = SIGNS[g]; label = SIGNS[g].en; } else label = "Hand found";
+    } else label = "Show one or two hands";
+
+    if (token !== current) { current = token; since = now; }
+    const held = token ? Math.min(1, (now - since) / HOLD) : 0;
     $("meter").style.width = held * 100 + "%";
-    $("badge").textContent = name ? `${SIGNS[name].en} · ${Math.round(g.score * 100)}%` : (res.landmarks?.length ? "Hand found" : "Show your hand");
-    if (name && held >= 1 && now - lastAdded > COOLDOWN) {
-      words.push(SIGNS[name]); renderSentence(); lastAdded = now; since = now;
+    $("badge").textContent = label;
+    if (token && held >= 1 && now - lastAdded > COOLDOWN) {
+      words.push(token); renderSentence(); lastAdded = now; since = now;
     }
   }
   requestAnimationFrame(loop);
