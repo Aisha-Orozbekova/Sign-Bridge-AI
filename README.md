@@ -3,6 +3,7 @@
 A two-way translator for people who can't hear or speak. Built by **Hussers Team** for the STEM Youth Innovation Project (Bishkek, 2026–2027).
 
 **Live prototype:** https://aisha-orozbekova.github.io/Sign-Bridge-AI/
+**Project website (3D bracelet):** https://aisha-orozbekova.github.io/Sign-Bridge-AI/site/
 
 ## What it does
 
