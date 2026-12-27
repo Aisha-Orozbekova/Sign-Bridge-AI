@@ -42,3 +42,12 @@ Open the live link in Chrome and allow camera access. The camera works only over
 - Ishkan
 
 Mentor: Bekzod
+
+## Hardware (optional bracelet)
+
+Files in [`hardware/`](hardware/):
+
+- `wiring-diagram.png` — wiring of the ESP32-C3, 100 mA LiPo charger, protected LiPo battery, SS14 protection diode, switch and vibration motor (signal on GPIO 3)
+- `bracelet-case.3mf` — 3D-printable case and lid (PETG, prints without supports)
+
+⚠️ The bracelet has a LiPo battery. Have someone qualified check the circuit before it is built or worn.
