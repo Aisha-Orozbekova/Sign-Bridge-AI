@@ -60,3 +60,10 @@ Files in [`hardware/`](hardware/):
 - `bracelet-case.3mf` — 3D-printable case and lid (PETG, prints without supports)
 
 ⚠️ The bracelet has a LiPo battery. Have someone qualified check the circuit before it is built or worn.
+
+## Previous version
+
+The first version (single signs, bracelet-first website) is kept in [`v1/`](v1/):
+
+- Translator v1: https://aisha-orozbekova.github.io/Sign-Bridge-AI/v1/
+- Website v1: https://aisha-orozbekova.github.io/Sign-Bridge-AI/v1/site/
