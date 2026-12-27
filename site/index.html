@@ -236,14 +236,17 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
 
 <style>
 .bracelet{padding:72px 0 0}
+.hero.bracelet .wrap{display:block}
 .bracelet .intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
 @media(max-width:900px){.bracelet .intro{grid-template-columns:minmax(0,1fr)}}
 .bracelet .kick{color:var(--teal)}
 .bracelet .lead{color:#b9c7e6}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:24px}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0 20px}
+@media(max-width:1000px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feat{grid-template-columns:minmax(0,1fr)}}
 .feat div{background:#13204a;border:1px solid #23346a;border-radius:18px;padding:16px}
 .feat b{display:block;font:600 18px "Inter Tight";margin-bottom:4px}
-.feat span{color:#b9c7e6;font-size:14px}
+.feat span{color:#b9c7e6;font-size:15px;line-height:1.5}
 .feat .plan{font-size:12px;color:var(--teal);font-weight:600;letter-spacing:.05em;text-transform:uppercase;display:block;margin-top:6px}
 </style>
 <section class="hero bracelet" id="bracelet">
@@ -253,12 +256,6 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
         <p class="kick">Optional module</p>
         <h2>A bracelet for people who can't see or hear</h2>
         <p class="lead">The app comes first. For deafblind users, a small ESP32 bracelet connects to the phone and gives alerts by vibration. We will build it at a MakerSpace with simple, cheap parts.</p>
-        <div class="feat">
-          <div><b>🆘 SOS</b><span>Hold the button: the phone sends your location to close people and shows "I need help, I can't hear."</span><span class="plan">Planned</span></div>
-          <div><b>🔔 Sounds around you</b><span>The phone hears an alarm, a doorbell or your name, and the bracelet buzzes a different pattern.</span><span class="plan">Planned</span></div>
-          <div><b>💬 Family signals</b><span>Relatives send simple signals like "come home" or "call me".</span><span class="plan">Planned</span></div>
-          <div><b>💊 Reminders</b><span>Medicine times and alarms, felt on the wrist.</span><span class="plan">Planned</span></div>
-        </div>
       </div>
     <div class="stage" id="stage" role="img" aria-label="Interactive 3D model of the SignBridge vibration bracelet: a navy silicone band with a dark case and a round glass display; it opens to show an ESP32 board, a vibration motor and a battery">
       <div class="loading" id="loading">Loading 3D model…</div>
@@ -269,6 +266,12 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
       <div class="hint">Drag to rotate</div>
     </div>
     </div>
+        <div class="feat">
+          <div><b>🆘 SOS</b><span>Hold the button: the phone sends your location to close people and shows "I need help, I can't hear."</span><span class="plan">Planned</span></div>
+          <div><b>🔔 Sounds around you</b><span>The phone hears an alarm, a doorbell or your name, and the bracelet buzzes a different pattern.</span><span class="plan">Planned</span></div>
+          <div><b>💬 Family signals</b><span>Relatives send simple signals like "come home" or "call me".</span><span class="plan">Planned</span></div>
+          <div><b>💊 Reminders</b><span>Medicine times and alarms, felt on the wrist.</span><span class="plan">Planned</span></div>
+        </div>
   </div>
   <div class="wrap p2">
     <div class="panel">
