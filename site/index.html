@@ -16,10 +16,13 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(32px,5vw,50px);max-width:16ch}
+h2{font-size:clamp(32px,4.4vw,50px);max-width:18ch;text-wrap:balance}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-section{padding:84px 0}
+section{padding:68px 0}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px 48px;align-items:end}
+.head .lead{margin:0 0 4px}
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}section{padding:56px 0}}
 .lead{color:var(--mute);max-width:60ch;margin:16px 0 0;font-size:18px}
 .kick{color:var(--tealD);font-weight:500;font-size:15px;margin:0 0 12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -151,9 +154,7 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
 </style>
 <section id="impact">
   <div class="wrap">
-    <p class="kick">Impact</p>
-    <h2>Everyday moments that are hard today</h2>
-    <p class="lead">Few people know sign language, and interpreters are rare. These are the places where a deaf person most often gets stuck, and where SignBridge is meant to help.</p>
+    <div class="head"><div><p class="kick">Impact</p><h2>Everyday moments that are hard today</h2></div><p class="lead">Few people know sign language, and interpreters are rare. These are the places where a deaf person most often gets stuck, and where SignBridge is meant to help.</p></div>
     <div class="cases">
       <div class="case"><div class="e" aria-hidden="true">💊</div><h3>At the pharmacy</h3><p>Ask for medicine without writing notes back and forth.</p><div class="say"><small>Signs → sentence</small>MEDICINE · NEED → "I need medicine."</div></div>
       <div class="case"><div class="e" aria-hidden="true">🩺</div><h3>At the clinic</h3><p>Tell the doctor what hurts, and read the doctor's answer as subtitles.</p><div class="say"><small>Signs → sentence</small>PAIN · DOCTOR → "I'm in pain. I need a doctor."</div></div>
@@ -176,9 +177,7 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
 </style>
 <section id="how">
   <div class="wrap">
-    <p class="kick">How it works</p>
-    <h2>Signs in, sentences out</h2>
-    <p class="lead">Few people know sign language and interpreters are rare, so a trip to a pharmacy, a clinic or a shop becomes hard. SignBridge puts an interpreter in your pocket.</p>
+    <div class="head"><div><p class="kick">How it works</p><h2>Signs in, sentences out</h2></div><p class="lead">Few people know sign language and interpreters are rare, so a trip to a pharmacy, a clinic or a shop becomes hard. SignBridge puts an interpreter in your pocket.</p></div>
     <div class="how">
       <svg class="phone" viewBox="0 0 420 440" role="img" aria-label="A phone camera tracks 21 points of a hand and shows the translated sentence">
         <rect x="110" y="10" width="200" height="420" rx="34" fill="#0b1430"/>
@@ -220,9 +219,7 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
 </style>
 <section id="ai">
   <div class="wrap">
-    <p class="kick">The AI</p>
-    <h2>The hard part: real sentences</h2>
-    <p class="lead">Recognizing one sign is the easy part. Sign languages use a different word order and leave out small words, so SignBridge has to turn a row of signs into a sentence a hearing person understands.</p>
+    <div class="head"><div><p class="kick">The AI</p><h2>The hard part: real sentences</h2></div><p class="lead">Recognizing one sign is the easy part. Sign languages use a different word order and leave out small words, so SignBridge has to turn a row of signs into a sentence a hearing person understands.</p></div>
     <div class="pipe">
       <div><b>Hand tracking</b><span>MediaPipe finds 21 points on each hand, right in the browser.</span></div>
       <div class="own"><b>Our sign model</b><span>Trained on our own recordings of 15–20 basic signs, one and two hands.</span></div>
@@ -235,58 +232,79 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
 
 
 <style>
-.bracelet{padding:72px 0 0}
+.bracelet{padding:64px 0 60px;background:radial-gradient(900px 520px at 50% 46%,#1a2f6e 0,transparent 70%),var(--navy);color:#fff}
 .hero.bracelet .wrap{display:block}
-.bracelet .intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
-@media(max-width:900px){.bracelet .intro{grid-template-columns:minmax(0,1fr)}}
-.bracelet .kick{color:var(--teal)}
-.bracelet .lead{color:#b9c7e6}
-.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0 20px}
-@media(max-width:1000px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.feat{grid-template-columns:minmax(0,1fr)}}
-.feat div{background:#13204a;border:1px solid #23346a;border-radius:18px;padding:16px}
-.feat b{display:block;font:600 18px "Inter Tight";margin-bottom:4px}
-.feat span{color:#b9c7e6;font-size:15px;line-height:1.5}
-.feat .plan{font-size:12px;color:var(--teal);font-weight:600;letter-spacing:.05em;text-transform:uppercase;display:block;margin-top:6px}
+.bracelet .kick{color:var(--teal);margin:0 0 12px;font-size:15px}
+.bracelet p.lead{color:#c3d0ee;max-width:60ch;margin:0 0 4px}
+.lab{--c:#ff6b4a;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,300px);gap:16px;margin-top:30px;align-items:stretch}
+.sc{display:grid;gap:10px;align-content:stretch}
+.sc button{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:1px solid #26376e;background:#111c42;color:#fff;border-radius:18px;padding:11px 14px;font:inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.sc button:hover{background:#17255a}
+.sc button:focus-visible{outline:3px solid #ffb39f;outline-offset:2px}
+.sc .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:color-mix(in srgb,var(--k) 22%,transparent)}
+.sc b{display:block;font:600 17px/1.2 "Inter Tight",Inter,sans-serif}
+.sc small{display:block;color:#b9c7e6;font-size:13.5px;line-height:1.35;margin-top:2px}
+.sc button[aria-pressed=true]{background:color-mix(in srgb,var(--k) 20%,#111c42);border-color:var(--k)}
+.mid{position:relative;border:1px solid #26376e;border-radius:28px;overflow:hidden;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 26%,transparent),transparent 92%),#0d1738;display:flex;flex-direction:column;transition:background .4s}
+.mid .stage{flex:1;height:auto;min-height:350px}
+.mid .hint{right:16px;top:14px;bottom:auto}
+.mid .tool{position:absolute;left:14px;top:12px}
+.mid .tool button{min-height:38px;padding:0 13px;font-size:14px;background:rgba(19,32,74,.85)}
+.mid .tool button[aria-pressed=true]{background:#fff}
+.vib{padding:14px 18px 18px;border-top:1px solid #26376e;background:rgba(9,16,40,.6)}
+.vib .t{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#c3d0ee;margin-bottom:10px}
+.vib .t b{color:#fff;font-weight:600}
+.bars{display:flex;gap:7px;height:30px;align-items:center}
+.bars i{display:block;height:12px;border-radius:7px;background:color-mix(in srgb,var(--c) 40%,#1b2a5c);transition:height .08s,background .08s}
+.bars i.on{height:30px;background:var(--c)}
+.ph{border:1px solid #33457a;border-radius:34px;background:#060d22;padding:10px;display:flex}
+.scr{flex:1;border-radius:26px;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 30%,#13204a),#101a3d 62%);padding:16px;display:flex;flex-direction:column;transition:background .4s}
+.scr .bar1{display:flex;justify-content:space-between;font-size:12px;color:#c3d0ee}
+.scr .big{font-size:52px;line-height:1;margin:20px 0 12px}
+.scr h3{font-size:24px;line-height:1.12}
+.scr p{color:#dbe4fa;font-size:15px;line-height:1.45;margin:10px 0 18px}
+.flow{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:8px}
+.flow li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center;font-size:14px;line-height:1.3;background:rgba(6,13,34,.5);border-radius:12px;padding:8px 10px}
+.flow li span{width:26px;height:26px;border-radius:50%;background:var(--c);color:#0b1430;display:grid;place-items:center;font-weight:700;font-size:13px}
+.labfoot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:14px;color:#b9c7e6;font-size:14px}
+.labfoot button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #33457a;background:#13204a;color:#fff;font:500 14px Inter,sans-serif;cursor:pointer}
+.make{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px;padding:0;list-style:none}
+.make li{border-top:3px solid var(--teal);padding:14px 0 0}
+.make b{display:block;font:600 18px/1.2 "Inter Tight",Inter,sans-serif;margin-bottom:5px}
+.make span{color:#b9c7e6;font-size:15px;line-height:1.45;display:block}
+.make a{color:var(--teal)}
+@media(max-width:1080px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mid{grid-column:1/-1;grid-row:1}}
+@media(max-width:720px){.lab{grid-template-columns:minmax(0,1fr)}.sc{grid-row:2;grid-template-columns:1fr 1fr}.sc button{grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}.sc button:last-child{grid-column:1/-1}.mid .stage{min-height:320px}.make{grid-template-columns:1fr 1fr}}
 </style>
 <section class="hero bracelet" id="bracelet">
   <div class="wrap">
-    <div class="intro">
-      <div>
-        <p class="kick">Optional module</p>
-        <h2>A bracelet for people who can't see or hear</h2>
-        <p class="lead">The app comes first. For deafblind users, a small ESP32 bracelet connects to the phone and gives alerts by vibration. We will build it at a MakerSpace with simple, cheap parts.</p>
-      </div>
-    <div class="stage" id="stage" role="img" aria-label="Interactive 3D model of the SignBridge vibration bracelet: a navy silicone band with a dark case and a round glass display; it opens to show an ESP32 board, a vibration motor and a battery">
-      <div class="loading" id="loading">Loading 3D model…</div>
-      <div class="lbl" id="l0">Glass display</div>
-      <div class="lbl" id="l1">ESP32 + Bluetooth</div>
-      <div class="lbl" id="l2">Vibration motor</div>
-      <div class="lbl" id="l3">LiPo battery</div>
-      <div class="hint">Drag to rotate</div>
-    </div>
-    </div>
-        <div class="feat">
-          <div><b>🆘 SOS</b><span>Hold the button: the phone sends your location to close people and shows "I need help, I can't hear."</span><span class="plan">Planned</span></div>
-          <div><b>🔔 Sounds around you</b><span>The phone hears an alarm, a doorbell or your name, and the bracelet buzzes a different pattern.</span><span class="plan">Planned</span></div>
-          <div><b>💬 Family signals</b><span>Relatives send simple signals like "come home" or "call me".</span><span class="plan">Planned</span></div>
-          <div><b>💊 Reminders</b><span>Medicine times and alarms, felt on the wrist.</span><span class="plan">Planned</span></div>
+    <div class="head"><div><p class="kick">Optional module · concept demo</p><h2>Alerts you can feel on your wrist</h2></div><p class="lead">The app comes first. For people who can't see or hear, a small ESP32 bracelet is meant to turn important moments into vibration. Pick a situation and see what happens.</p></div>
+    <div class="lab" id="lab">
+      <div class="sc" id="sc" role="group" aria-label="Choose a situation"></div>
+      <div class="mid">
+        <div class="stage" id="stage" role="img" aria-label="Interactive 3D model of the SignBridge vibration bracelet: a navy silicone band with a dark case and a round glass display; it opens to show an ESP32 board, a vibration motor and a battery">
+          <div class="loading" id="loading">Loading 3D model…</div>
+          <div class="lbl" id="l0">Glass display</div>
+          <div class="lbl" id="l1">ESP32 + Bluetooth</div>
+          <div class="lbl" id="l2">Vibration motor</div>
+          <div class="lbl" id="l3">LiPo battery</div>
+          <div class="hint">Drag to rotate</div>
         </div>
-  </div>
-  <div class="wrap p2">
-    <div class="panel">
-      <div class="sig" role="group" aria-label="Play a vibration signal">
-        <span>Play a signal</span>
-        <button data-s="call"><i style="background:#3fd1bf"></i>Someone calls you</button>
-        <button data-s="danger"><i style="background:#ff6b4a"></i>Danger</button>
-        <button data-s="msg"><i style="background:#8fb4ff"></i>New message</button>
+        <div class="tool">
+          <button id="bExplode" aria-pressed="false">Look inside</button>
+          <button id="bSpin" aria-pressed="true">Auto-rotate</button>
+        </div>
+        <div class="vib"><div class="t"><b>Vibration pattern</b><span id="patName"></span></div><div class="bars" id="bars" aria-hidden="true"></div></div>
       </div>
-      <div class="tool">
-        <button id="bExplode" aria-pressed="false">Look inside</button>
-        <button id="bSpin" aria-pressed="true">Auto-rotate</button>
-      </div>
-      <div id="sigOut" aria-live="polite" aria-atomic="true"></div>
+      <div class="ph"><div class="scr"><div class="bar1"><span>12:40</span><span>SignBridge</span></div><div class="big" id="phIco" aria-hidden="true"></div><h3 id="phT"></h3><p id="phP"></p><ol class="flow" id="phF"></ol></div></div>
     </div>
+    <div class="labfoot"><span>All these functions are planned. On an Android phone, tap a situation to feel its pattern.</span><button id="auto" aria-pressed="true">Pause demo</button></div>
+    <ol class="make">
+      <li><b>Test on a breadboard</b><span>ESP32, motor and driver without soldering.</span></li>
+      <li><b>Build at a MakerSpace</b><span>Solder with tools and people who can help.</span></li>
+      <li><b>3D-print the case</b><span>The <a href="https://github.com/Aisha-Orozbekova/Sign-Bridge-AI/tree/main/hardware">wiring and case files</a> are on GitHub.</span></li>
+      <li><b>Try it with real users</b><span>Ask which signals they need and can tell apart.</span></li>
+    </ol>
   </div>
 </section>
 
@@ -302,9 +320,7 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
 </style>
 <section id="compare">
   <div class="wrap">
-    <p class="kick">Why SignBridge</p>
-    <h2>Others exist. None is built for Kyrgyzstan.</h2>
-    <p class="lead">Big players focus on American or Russian users. Local apps teach signs but don't translate.</p>
+    <div class="head"><div><p class="kick">Why SignBridge</p><h2>Others exist. None is built for Kyrgyzstan.</h2></div><p class="lead">Big players focus on American or Russian users. Local apps teach signs but don't translate.</p></div>
     <div class="cmp" id="cmp"></div>
   </div>
 </section>
@@ -327,9 +343,7 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
 </style>
 <section id="plan">
   <div class="wrap">
-    <p class="kick">Plan</p>
-    <h2>Prototype today, product tomorrow</h2>
-    <p class="lead">We promise only what we can show. The web app comes first, the bracelet is an extra module.</p>
+    <div class="head"><div><p class="kick">Plan</p><h2>Prototype today, product tomorrow</h2></div><p class="lead">We promise only what we can show. The web app comes first, the bracelet is an extra module.</p></div>
     <div class="two">
       <div class="now"><h3>MVP for the hackathon</h3><ul><li>Web app that opens with a link or QR code</li><li>15–20 basic signs, one and two hands</li><li>Speech → subtitles, text → voice</li><li>Quick phrases for emergencies</li><li>Sentences from several signs, checked before speaking</li><li>Bracelet prototype on ESP32 at a MakerSpace, if time allows</li></ul></div>
       <div><h3>Concept</h3><ul><li>Hundreds of signs, recorded with the deaf community</li><li>Kyrgyz and Russian voice and subtitles</li><li>Android app (installable web app now, Play Store later)</li><li>Finished bracelet in a comfortable case</li><li>Partners: clinics, schools, public services</li></ul></div>
@@ -350,9 +364,7 @@ footer b{color:#fff;font-family:"Inter Tight"}
 </style>
 <section id="team">
   <div class="wrap">
-    <p class="kick">Team</p>
-    <h2>Hussers Team</h2>
-    <p class="lead">Five students from Bishkek, building SignBridge AI in the STEM Youth Innovation Project.</p>
+    <div class="head"><div><p class="kick">Team</p><h2>Hussers Team</h2></div><p class="lead">Five students from Bishkek, building SignBridge AI in the STEM Youth Innovation Project.</p></div>
     <div class="team" id="teamGrid"></div>
   </div>
 </section>
@@ -373,13 +385,49 @@ const CMP = [["","Mira (Sber)","Google SL2T","SignBridge"],
   ["Language","Russian sign language","American sign language","Signs used in Kyrgyzstan"],
   ["Kyrgyz voice and subtitles","no","no","Planned"],
   ["Works in any browser","no","no","yes"],
-  ["Bracelet for deafblind people","no","no","Prototype"]];
+  ["Bracelet for deafblind people","no","no","Planned"]];
 document.getElementById("cmp").innerHTML = CMP.map((r, i) =>
   `<div class="row${i ? "" : " h"}">${r.map((c, j) => `<div class="${j === 3 ? "us" : ""}">${c === "yes" ? '<span class="yes">✓ Yes</span>' : c === "no" ? '<span class="no">—</span>' : esc(c)}</div>`).join("")}</div>`).join("");
 
 const WEEKS = [["Weeks 1–2",0,28,"Choose signs, record dataset"],["Weeks 2–3",14,28,"First 5 signs"],["Weeks 3–4",28,28,"All signs + speech"],["Week 5",57,15,"Sentence builder, user tests"],["Week 6",71,15,"Design polish, bracelet at MakerSpace"],["Week 7",86,14,"Pitch"]];
 document.getElementById("weeks").innerHTML = WEEKS.map(w =>
   `<div class="wk"><span>${w[0]}</span><div><div class="task">${w[3]}</div><div class="track"><i style="left:${w[1]}%;width:${w[2]}%"></i></div></div></div>`).join("");
+
+// Bracelet demo: situations, phone screen and vibration pattern.
+const S = {
+  sos:   { i:"🆘", n:"SOS", d:"Ask close people for help", c:"#ff6b4a", t:"SOS", sub:"Message sent", p:[140,140,140,380,380,380,140,140,140], name:"SOS in Morse code",
+           h:"Message sent to Mom", x:"“I need help, I can't hear.” Your location is attached.", f:["Hold the bracelet button","Phone sends message and location","Bracelet buzzes: message sent"] },
+  alarm: { i:"🚨", n:"Alarm nearby", d:"Fire alarm, siren, car horn", c:"#ffc23d", t:"DANGER", sub:"3 short pulses", p:[160,160,160], name:"3 short pulses",
+           h:"Loud alarm detected", x:"The sound is close to you. Look around and move to a safe place.", f:["Phone microphone hears the alarm","AI recognizes the sound","Bracelet buzzes three times"] },
+  call:  { i:"👋", n:"Someone calls you", d:"Your name or a doorbell", c:"#3fd1bf", t:"CALL", sub:"Someone calls you", p:[900], name:"1 long pulse",
+           h:"Someone said “Aisha”", x:"A person near you is calling your name.", f:["Phone hears your name","AI matches it","Bracelet gives one long buzz"] },
+  msg:   { i:"💬", n:"Family signal", d:"“Come home”, “Call me”", c:"#8fb4ff", t:"MESSAGE", sub:"2 long pulses", p:[450,450], name:"2 long pulses",
+           h:"Dad: Come home", x:"Relatives choose a ready signal, so there is no long text to read.", f:["Dad taps “Come home”","Your phone receives it","Bracelet buzzes twice"] },
+  med:   { i:"💊", n:"Reminder", d:"Medicine, lessons, alarms", c:"#c59bff", t:"REMIND", sub:"Medicine time", p:[600,160,160], name:"1 long, 2 short",
+           h:"Time for medicine", x:"Every day at 12:40. Tap the bracelet when you have taken it.", f:["You set the time once","Phone keeps the schedule","Bracelet reminds you"] }
+};
+{
+  const g = id => document.getElementById(id), keys = Object.keys(S), lab = g("lab"), GAP = 170;
+  g("sc").innerHTML = keys.map(k => `<button data-k="${k}" aria-pressed="false" style="--k:${S[k].c}"><span class="ico" aria-hidden="true">${S[k].i}</span><span><b>${S[k].n}</b><small>${S[k].d}</small></span></button>`).join("");
+  let timers = [], cur = 0, auto = !matchMedia("(prefers-reduced-motion: reduce)").matches, seen = false, next = 0;
+  const play = (k, byUser) => {
+    const s = S[k]; cur = keys.indexOf(k); timers.forEach(clearTimeout); timers = [];
+    lab.style.setProperty("--c", s.c);
+    g("sc").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+    g("patName").textContent = s.name; g("phIco").textContent = s.i; g("phT").textContent = s.h; g("phP").textContent = s.x;
+    g("phF").innerHTML = s.f.map((t, i) => `<li><span>${i + 1}</span>${t}</li>`).join("");
+    g("bars").innerHTML = s.p.map(ms => `<i style="flex:${ms} 1 0"></i>`).join("");
+    let t = 0; [...g("bars").children].forEach((b, i) => { timers.push(setTimeout(() => b.classList.add("on"), t), setTimeout(() => b.classList.remove("on"), t + s.p[i])); t += s.p[i] + GAP; });
+    if (byUser && navigator.vibrate) navigator.vibrate(s.p.flatMap(ms => [ms, GAP]));
+    dispatchEvent(new CustomEvent("sb-signal", { detail: s }));
+    clearTimeout(next); if (auto && seen) next = setTimeout(() => play(keys[(cur + 1) % keys.length]), 5500);
+  };
+  const setAuto = v => { auto = v; g("auto").textContent = v ? "Pause demo" : "Play demo"; g("auto").setAttribute("aria-pressed", v); clearTimeout(next); };
+  g("sc").onclick = e => { const b = e.target.closest("button"); if (b) { setAuto(false); play(b.dataset.k, true); } };
+  g("auto").onclick = () => { setAuto(!auto); if (auto) play(keys[(cur + 1) % keys.length]); };
+  setAuto(auto); play("sos");
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; clearTimeout(next); if (seen && auto) play(keys[cur]); }, { threshold: .35 }).observe(lab);
+}
 
 const stage = document.getElementById("stage");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -506,19 +554,12 @@ else {
     w.rotation.x = Math.PI / 2; device.add(w); return w;
   });
 
-  const SIG = {
-    call:   { t: "CALL",    sub: "Someone calls you", c: "#3fd1bf", hex: 0x3fd1bf, p: [900] },
-    danger: { t: "DANGER",  sub: "3 short pulses",    c: "#ff6b4a", hex: 0xff6b4a, p: [160, 160, 160] },
-    msg:    { t: "MESSAGE", sub: "2 long pulses",     c: "#8fb4ff", hex: 0x8fb4ff, p: [450, 450] }
-  };
   let pulses = [], sigEnd = 0, active = null;
-  const out = document.getElementById("sigOut");
-  document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
-    active = SIG[b.dataset.s]; const t0 = performance.now(); let t = t0; pulses = [];
+  addEventListener("sb-signal", e => {
+    active = e.detail; let t = performance.now(); pulses = [];
     active.p.forEach(ms => { pulses.push([t, t + ms]); t += ms + 170; });
-    sigEnd = t + 500;
-    waves.forEach(w => w.material.color.setHex(active.hex));
-    out.textContent = `${active.sub.charAt(0).toUpperCase() + active.sub.slice(1)}: the bracelet vibrates ${active.p.length === 1 ? "once, long" : active.p.length + " times"}.`;
+    sigEnd = t + 1600;
+    waves.forEach(w => w.material.color.set(active.c));
   });
 
   let explode = 0, target = 0, spin = !reduce, rotY = -0.55, rotX = 0.22, drag = null;
