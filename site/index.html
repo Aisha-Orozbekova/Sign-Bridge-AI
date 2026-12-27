@@ -6,6 +6,7 @@
 <title>SignBridge AI</title>
 <meta name="claude:search" content="Project website for SignBridge AI, a two-way sign language translator for deaf and hard-of-hearing people in Kyrgyzstan, with a vibration bracelet. Visitors rotate a detailed 3D model of the bracelet, take it apart, play its vibration signals, and read how the AI works, how it compares, the plan and the team. Deep navy landing page with teal accents, like a hardware startup or hackathon project site.">
 <meta name="theme-color" content="#0b1430">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -41,8 +42,8 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#062a26" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h3l2-5 4 10 2-5h5"/></svg></i>SignBridge <em>AI</em></a>
-    <div class="links"><a href="#how">How it works</a><a href="#ai">AI</a><a href="#compare">Why us</a><a href="#plan">Plan</a><a href="#team">Team</a></div>
-    <a class="try" href="https://aisha-orozbekova.github.io/Sign-Bridge-AI/">Try it</a>
+    <div class="links"><a href="#impact">Impact</a><a href="#how">How it works</a><a href="#ai">AI</a><a href="#bracelet">Bracelet</a><a href="#plan">Plan</a><a href="#team">Team</a></div>
+    <a class="try" href="../">Open translator</a>
   </div>
 </nav>
 
@@ -73,39 +74,48 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
 .tool button[aria-pressed=true]{background:#fff;color:#0b1430;border-color:#fff}
 #sigOut{color:var(--teal);font-size:14px;min-height:20px;width:100%}
 </style>
-<header class="hero" id="top">
+<style>
+.top{background:var(--navy);color:#fff;padding:56px 0 64px;overflow:hidden;position:relative}
+.top::before{content:"";position:absolute;inset:auto -20% -40% 40%;height:520px;background:radial-gradient(closest-side,rgba(63,209,191,.28),transparent);pointer-events:none}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center;position:relative}
+@media(max-width:900px){.top .wrap{grid-template-columns:minmax(0,1fr)}.top{padding:36px 0 44px}}
+.top h1{font-size:clamp(40px,6.2vw,72px);max-width:12ch}
+.top h1 span{color:var(--teal)}
+.top p.sub{color:#c3d0ee;max-width:46ch;margin:20px 0 26px;font-size:19px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.badges span{border:1px solid #33457a;border-radius:999px;padding:6px 12px;font-size:14px;color:#c3d0ee}
+.demo{max-width:360px;width:100%;margin:0 auto}
+.demo .g1,.demo .g2,.demo .sent{opacity:0;animation:show 6s infinite}
+.demo .g2{animation-delay:.9s}.demo .sent{animation-delay:2s}
+@keyframes show{0%{opacity:0;transform:translateY(8px)}8%,78%{opacity:1;transform:none}90%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.demo .g1,.demo .g2,.demo .sent{opacity:1;animation:none}}
+</style>
+<header class="top" id="top">
   <div class="wrap">
     <div>
-      <h1>Speak with your hands. <span>Be heard.</span></h1>
-      <p>A two-way translator for people who can't hear or speak. The phone camera turns signs into voice, speech becomes subtitles, and a vibration bracelet delivers messages by touch.</p>
+      <h1>Your signs, <span>in full sentences.</span></h1>
+      <p class="sub">SignBridge AI helps deaf and hard-of-hearing people in Kyrgyzstan talk with anyone. Show a few signs, and the phone says a clear sentence. The other person just talks, and their words appear as subtitles.</p>
       <div class="cta">
-        <a class="btn p" href="https://aisha-orozbekova.github.io/Sign-Bridge-AI/">Try the prototype</a>
-        <a class="btn g" href="#how">How it works</a>
+        <a class="btn p" href="../">📷 Open the translator</a>
+        <a class="btn g" href="#impact">Who it helps</a>
       </div>
+      <div class="badges"><span>Works in the browser</span><span>Installs like an app</span><span>Camera stays on your phone</span></div>
     </div>
-    <div class="stage" id="stage" role="img" aria-label="Interactive 3D model of the SignBridge vibration bracelet: a navy silicone band with a dark case and a round glass display; it opens to show an ESP32 board, a vibration motor and a battery">
-      <div class="loading" id="loading">Loading 3D model…</div>
-      <div class="lbl" id="l0">Glass display</div>
-      <div class="lbl" id="l1">ESP32 + Bluetooth</div>
-      <div class="lbl" id="l2">Vibration motor</div>
-      <div class="lbl" id="l3">LiPo battery</div>
-      <div class="hint">Drag to rotate</div>
-    </div>
-  </div>
-  <div class="wrap p2">
-    <div class="panel">
-      <div class="sig" role="group" aria-label="Play a vibration signal">
-        <span>Play a signal</span>
-        <button data-s="call"><i style="background:#3fd1bf"></i>Someone calls you</button>
-        <button data-s="danger"><i style="background:#ff6b4a"></i>Danger</button>
-        <button data-s="msg"><i style="background:#8fb4ff"></i>New message</button>
-      </div>
-      <div class="tool">
-        <button id="bExplode" aria-pressed="false">Look inside</button>
-        <button id="bSpin" aria-pressed="true">Auto-rotate</button>
-      </div>
-      <div id="sigOut" aria-live="polite" aria-atomic="true"></div>
-    </div>
+    <svg class="demo" viewBox="0 0 360 520" role="img" aria-label="Phone showing two signs, PHARMACY and WHERE, turned into the sentence: Where is the pharmacy?">
+      <rect x="30" y="6" width="300" height="508" rx="44" fill="#060d22" stroke="#33457a" stroke-width="2"/>
+      <rect x="44" y="20" width="272" height="480" rx="34" fill="#13204a"/>
+      <rect x="58" y="44" width="244" height="190" rx="20" fill="#0a1226"/>
+      <g stroke="#3fd1bf" stroke-width="3" stroke-linecap="round" fill="none"><path d="M180 214 L180 178 M180 178 L156 152 L148 126 L144 108 M180 178 L170 136 L168 108 L167 88 M180 178 L182 132 L184 102 L186 80 M180 178 L196 136 L202 110 L206 90 M180 178 L208 152 L220 138 L230 124"/></g>
+      <g fill="#ff6b4a"><circle cx="180" cy="214" r="5"/><circle cx="180" cy="178" r="5"/><circle cx="144" cy="108" r="4"/><circle cx="167" cy="88" r="4"/><circle cx="186" cy="80" r="4"/><circle cx="206" cy="90" r="4"/><circle cx="230" cy="124" r="4"/></g>
+      <text x="72" y="270" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#8fa2cc" letter-spacing="1.5">SIGN WORDS</text>
+      <g class="g1"><rect x="70" y="282" width="104" height="36" rx="10" fill="#0b1430" stroke="#33457a"/><text x="122" y="306" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="14" font-weight="700" fill="#fff">PHARMACY</text></g>
+      <g class="g2"><rect x="182" y="282" width="80" height="36" rx="10" fill="#0b1430" stroke="#33457a"/><text x="222" y="306" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="14" font-weight="700" fill="#fff">WHERE</text></g>
+      <g class="sent"><rect x="62" y="338" width="236" height="104" rx="18" fill="#3fd1bf"/>
+        <text x="80" y="364" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#0b4f47" letter-spacing="1.5">✨ SENTENCE</text>
+        <text x="80" y="394" font-family="Inter Tight,sans-serif" font-size="22" font-weight="800" fill="#062a26">Where is the</text>
+        <text x="80" y="422" font-family="Inter Tight,sans-serif" font-size="22" font-weight="800" fill="#062a26">pharmacy? 🔊</text></g>
+      <rect x="62" y="456" width="236" height="30" rx="12" fill="#1c2a55"/><text x="180" y="476" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#c3d0ee">Pharmacist: "Next to the bank."</text>
+    </svg>
   </div>
 </header>
 
@@ -116,6 +126,7 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
 .stat:first-child{border-left:0}
 .stat b{display:block;font:700 clamp(32px,4vw,44px)/1 "Inter Tight";color:var(--ink)}
 .stat span{display:block;color:var(--mute);font-size:15px;margin-top:8px}
+@media(max-width:600px){.stats .wrap{grid-template-columns:1fr 1fr}.stat{padding:20px 14px;border-left:0;border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}.stat:nth-child(even){border-left:1px solid var(--line)}}
 .src{font-size:13px;color:var(--mute);padding:0 20px 16px}
 </style>
 <div class="stats">
@@ -127,6 +138,30 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
   </div>
   <div class="wrap"><p class="src">Source for the first figure: Kyrgyz Society of the Blind and Deaf, via UNDP Kyrgyzstan (2020).</p></div>
 </div>
+
+
+<style>
+#impact .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.case .e{font-size:34px;line-height:1}
+.case h3{font-size:21px;margin:14px 0 8px}
+.case p{margin:0;color:var(--mute);font-size:16px}
+.case .say{margin-top:14px;background:light-dark(#e8f8f5,#0f2a2b);border-radius:14px;padding:10px 12px;font-weight:500;font-size:15px;color:var(--ink)}
+.case .say small{display:block;color:var(--mute);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+</style>
+<section id="impact">
+  <div class="wrap">
+    <p class="kick">Impact</p>
+    <h2>Everyday moments that are hard today</h2>
+    <p class="lead">Few people know sign language, and interpreters are rare. These are the places where a deaf person most often gets stuck, and where SignBridge is meant to help.</p>
+    <div class="cases">
+      <div class="case"><div class="e" aria-hidden="true">💊</div><h3>At the pharmacy</h3><p>Ask for medicine without writing notes back and forth.</p><div class="say"><small>Signs → sentence</small>MEDICINE · NEED → "I need medicine."</div></div>
+      <div class="case"><div class="e" aria-hidden="true">🩺</div><h3>At the clinic</h3><p>Tell the doctor what hurts, and read the doctor's answer as subtitles.</p><div class="say"><small>Signs → sentence</small>PAIN · DOCTOR → "I'm in pain. I need a doctor."</div></div>
+      <div class="case"><div class="e" aria-hidden="true">🆘</div><h3>In an emergency</h3><p>One tap says "I can't hear, I need help" out loud and shows it in big letters.</p><div class="say"><small>Help button</small>"I can't hear. I need help."</div></div>
+      <div class="case"><div class="e" aria-hidden="true">🏛</div><h3>At public offices</h3><p>Staff can scan a QR code at the counter and start talking in seconds.</p><div class="say"><small>Planned</small>QR code at the counter</div></div>
+    </div>
+  </div>
+</section>
 
 <style>
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:40px}
@@ -142,7 +177,7 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
 <section id="how">
   <div class="wrap">
     <p class="kick">How it works</p>
-    <h2>One phone, two directions</h2>
+    <h2>Signs in, sentences out</h2>
     <p class="lead">Few people know sign language and interpreters are rare, so a trip to a pharmacy, a clinic or a shop becomes hard. SignBridge puts an interpreter in your pocket.</p>
     <div class="how">
       <svg class="phone" viewBox="0 0 420 440" role="img" aria-label="A phone camera tracks 21 points of a hand and shows the translated sentence">
@@ -161,11 +196,11 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
       </svg>
       <div>
         <div class="steps">
-          <div class="step"><div class="n" style="background:#1565c0">1</div><div><h3>Signs → voice</h3><p>The camera reads both hands. The phone says the words out loud.</p></div></div>
+          <div class="step"><div class="n" style="background:#1565c0">1</div><div><h3>Sign, then pause</h3><p>The camera reads both hands. Each sign becomes a word. When you lower your hands, the words become a full sentence that the phone says out loud.</p></div></div>
           <div class="step"><div class="n" style="background:#0b7d70">2</div><div><h3>Speech → subtitles</h3><p>The other person just talks. Their words appear on the screen.</p></div></div>
-          <div class="step"><div class="n" style="background:#ff6b4a">3</div><div><h3>Text → touch</h3><p>For people who can't see or hear, the bracelet turns messages into vibration patterns.</p></div></div>
+          <div class="step"><div class="n" style="background:#7c3aed">3</div><div><h3>Check before it speaks</h3><p>The sentence appears first. The signer can fix it or show it in big letters before anything is said.</p></div></div>
         </div>
-        <p class="ex">A deaf person in a pharmacy signs "headache" and "medicine". The phone speaks for them, and the pharmacist's answer appears as text.</p>
+        <p class="ex">A deaf person signs PHARMACY and WHERE. The phone says "Where is the pharmacy?", and the answer appears as text. Both sides see the whole conversation on one screen.</p>
       </div>
     </div>
   </div>
@@ -186,15 +221,69 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
 <section id="ai">
   <div class="wrap">
     <p class="kick">The AI</p>
-    <h2>Four parts, one conversation</h2>
-    <p class="lead">Ready-made tools plus a model we train ourselves on signs we record with the deaf community.</p>
+    <h2>The hard part: real sentences</h2>
+    <p class="lead">Recognizing one sign is the easy part. Sign languages use a different word order and leave out small words, so SignBridge has to turn a row of signs into a sentence a hearing person understands.</p>
     <div class="pipe">
       <div><b>Hand tracking</b><span>MediaPipe finds 21 points on each hand, right in the browser.</span></div>
       <div class="own"><b>Our sign model</b><span>Trained on our own recordings of 15–20 basic signs, one and two hands.</span></div>
-      <div><b>Sentence builder</b><span>A language model turns "I, head, hurt" into "I have a headache."</span></div>
+      <div class="own"><b>Sentence builder</b><span>Pause detection ends the phrase. Grammar rules (now) and a language model (next) turn PHARMACY · WHERE into "Where is the pharmacy?"</span></div>
       <div><b>Voice and subtitles</b><span>Browser speech tools speak and listen.</span></div>
     </div>
-    <p class="priv">The video never leaves the phone: the app only works with hand points, not with the picture.</p>
+    <p class="priv">The signer always sees the sentence before it is spoken and can correct it, so the AI never speaks for someone without their OK. The video never leaves the phone: the app only works with hand points, not with the picture.</p>
+  </div>
+</section>
+
+
+<style>
+.bracelet{padding:72px 0 0}
+.bracelet .intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
+@media(max-width:900px){.bracelet .intro{grid-template-columns:minmax(0,1fr)}}
+.bracelet .kick{color:var(--teal)}
+.bracelet .lead{color:#b9c7e6}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:24px}
+.feat div{background:#13204a;border:1px solid #23346a;border-radius:18px;padding:16px}
+.feat b{display:block;font:600 18px "Inter Tight";margin-bottom:4px}
+.feat span{color:#b9c7e6;font-size:14px}
+.feat .plan{font-size:12px;color:var(--teal);font-weight:600;letter-spacing:.05em;text-transform:uppercase;display:block;margin-top:6px}
+</style>
+<section class="hero bracelet" id="bracelet">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <p class="kick">Optional module</p>
+        <h2>A bracelet for people who can't see or hear</h2>
+        <p class="lead">The app comes first. For deafblind users, a small ESP32 bracelet connects to the phone and gives alerts by vibration. We will build it at a MakerSpace with simple, cheap parts.</p>
+        <div class="feat">
+          <div><b>🆘 SOS</b><span>Hold the button: the phone sends your location to close people and shows "I need help, I can't hear."</span><span class="plan">Planned</span></div>
+          <div><b>🔔 Sounds around you</b><span>The phone hears an alarm, a doorbell or your name, and the bracelet buzzes a different pattern.</span><span class="plan">Planned</span></div>
+          <div><b>💬 Family signals</b><span>Relatives send simple signals like "come home" or "call me".</span><span class="plan">Planned</span></div>
+          <div><b>💊 Reminders</b><span>Medicine times and alarms, felt on the wrist.</span><span class="plan">Planned</span></div>
+        </div>
+      </div>
+    <div class="stage" id="stage" role="img" aria-label="Interactive 3D model of the SignBridge vibration bracelet: a navy silicone band with a dark case and a round glass display; it opens to show an ESP32 board, a vibration motor and a battery">
+      <div class="loading" id="loading">Loading 3D model…</div>
+      <div class="lbl" id="l0">Glass display</div>
+      <div class="lbl" id="l1">ESP32 + Bluetooth</div>
+      <div class="lbl" id="l2">Vibration motor</div>
+      <div class="lbl" id="l3">LiPo battery</div>
+      <div class="hint">Drag to rotate</div>
+    </div>
+    </div>
+  </div>
+  <div class="wrap p2">
+    <div class="panel">
+      <div class="sig" role="group" aria-label="Play a vibration signal">
+        <span>Play a signal</span>
+        <button data-s="call"><i style="background:#3fd1bf"></i>Someone calls you</button>
+        <button data-s="danger"><i style="background:#ff6b4a"></i>Danger</button>
+        <button data-s="msg"><i style="background:#8fb4ff"></i>New message</button>
+      </div>
+      <div class="tool">
+        <button id="bExplode" aria-pressed="false">Look inside</button>
+        <button id="bSpin" aria-pressed="true">Auto-rotate</button>
+      </div>
+      <div id="sigOut" aria-live="polite" aria-atomic="true"></div>
+    </div>
   </div>
 </section>
 
@@ -206,7 +295,7 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
 .row .us{background:var(--navy);color:#fff;border-color:var(--navy)}
 .row.h .us{background:transparent;color:var(--tealD)}
 .yes{color:var(--tealD);font-weight:500}.row .us .yes,.row .us{color:#fff}.row .us .yes{color:#3fd1bf}.no{color:var(--mute)}
-@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,.8fr))}.row>*{padding:10px;font-size:13px}}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,.9fr));gap:6px}.row>*{padding:8px;font-size:12px;hyphens:auto;overflow-wrap:anywhere}}
 </style>
 <section id="compare">
   <div class="wrap">
@@ -239,15 +328,15 @@ nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:5
     <h2>Prototype today, product tomorrow</h2>
     <p class="lead">We promise only what we can show. The web app comes first, the bracelet is an extra module.</p>
     <div class="two">
-      <div class="now"><h3>MVP for the hackathon</h3><ul><li>Web app that opens with a link or QR code</li><li>15–20 basic signs, one and two hands</li><li>Speech → subtitles, text → voice</li><li>Quick phrases for emergencies</li><li>Bracelet prototype on ESP32, if time allows</li></ul></div>
-      <div><h3>Concept</h3><ul><li>Hundreds of signs, recorded with the deaf community</li><li>Kyrgyz and Russian voice and subtitles</li><li>Mobile app that works offline</li><li>Finished bracelet in a comfortable case</li><li>Partners: clinics, schools, public services</li></ul></div>
+      <div class="now"><h3>MVP for the hackathon</h3><ul><li>Web app that opens with a link or QR code</li><li>15–20 basic signs, one and two hands</li><li>Speech → subtitles, text → voice</li><li>Quick phrases for emergencies</li><li>Sentences from several signs, checked before speaking</li><li>Bracelet prototype on ESP32 at a MakerSpace, if time allows</li></ul></div>
+      <div><h3>Concept</h3><ul><li>Hundreds of signs, recorded with the deaf community</li><li>Kyrgyz and Russian voice and subtitles</li><li>Android app (installable web app now, Play Store later)</li><li>Finished bracelet in a comfortable case</li><li>Partners: clinics, schools, public services</li></ul></div>
     </div>
     <div class="weeks" id="weeks"></div>
   </div>
 </section>
 
 <style>
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:36px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:36px}
 .mem{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;text-align:center}
 .av{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 28px "Inter Tight"}
 .mem b{display:block;font:600 19px/1.2 "Inter Tight"}
@@ -285,7 +374,7 @@ const CMP = [["","Mira (Sber)","Google SL2T","SignBridge"],
 document.getElementById("cmp").innerHTML = CMP.map((r, i) =>
   `<div class="row${i ? "" : " h"}">${r.map((c, j) => `<div class="${j === 3 ? "us" : ""}">${c === "yes" ? '<span class="yes">✓ Yes</span>' : c === "no" ? '<span class="no">—</span>' : esc(c)}</div>`).join("")}</div>`).join("");
 
-const WEEKS = [["Weeks 1–2",0,28,"Choose signs, record dataset"],["Weeks 2–3",14,28,"First 5 signs"],["Weeks 3–4",28,28,"All signs + speech"],["Week 5",57,15,"Sentences, design"],["Week 6",71,15,"User tests"],["Week 7",86,14,"Pitch"]];
+const WEEKS = [["Weeks 1–2",0,28,"Choose signs, record dataset"],["Weeks 2–3",14,28,"First 5 signs"],["Weeks 3–4",28,28,"All signs + speech"],["Week 5",57,15,"Sentence builder, user tests"],["Week 6",71,15,"Design polish, bracelet at MakerSpace"],["Week 7",86,14,"Pitch"]];
 document.getElementById("weeks").innerHTML = WEEKS.map(w =>
   `<div class="wk"><span>${w[0]}</span><div><div class="task">${w[3]}</div><div class="track"><i style="left:${w[1]}%;width:${w[2]}%"></i></div></div></div>`).join("");
 

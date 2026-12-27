@@ -43,6 +43,15 @@ Open the live link in Chrome and allow camera access. The camera works only over
 
 Mentor: Bekzod
 
+## What's new (Dec 2026)
+
+- **Sentences from signs:** show several signs, lower your hands, and SignBridge builds a full sentence (for example PHARMACY · WHERE → "Where is the pharmacy?"). The signer checks or edits it before it is spoken.
+- **Word pad** for words the sign model doesn't know yet
+- **Conversation view:** spoken sentences and subtitles in one chat
+- **Help mode:** big SOS button and quick phrases shown in large letters
+- **Installable app (PWA):** "Install" / "Add to Home screen" on Android
+- New mobile-first design; the project website now focuses on the translator and its impact
+
 ## Hardware (optional bracelet)
 
 Files in [`hardware/`](hardware/):
