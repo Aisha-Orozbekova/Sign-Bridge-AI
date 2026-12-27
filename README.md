@@ -61,9 +61,15 @@ Files in [`hardware/`](hardware/):
 
 ⚠️ The bracelet has a LiPo battery. Have someone qualified check the circuit before it is built or worn.
 
-## Previous version
+## Design
+
+The look comes from shyrdak, Kyrgyz felt carpets where one shape is cut in two colours: two people, two languages, one conversation. The hands and icons in `assets/art.svg` are drawn for SignBridge. Fonts: Unbounded and Onest (SIL Open Font License).
+
+## Previous versions
 
 The first version (single signs, bracelet-first website) is kept in [`v1/`](v1/):
 
 - Translator v1: https://aisha-orozbekova.github.io/Sign-Bridge-AI/v1/
 - Website v1: https://aisha-orozbekova.github.io/Sign-Bridge-AI/v1/site/
+- Translator v2: https://aisha-orozbekova.github.io/Sign-Bridge-AI/v2/
+- Website v2: https://aisha-orozbekova.github.io/Sign-Bridge-AI/v2/site/

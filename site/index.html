@@ -4,418 +4,340 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SignBridge AI</title>
-<meta name="claude:search" content="Project website for SignBridge AI, a two-way sign language translator for deaf and hard-of-hearing people in Kyrgyzstan, with a vibration bracelet. Visitors rotate a detailed 3D model of the bracelet, take it apart, play its vibration signals, and read how the AI works, how it compares, the plan and the team. Deep navy landing page with teal accents, like a hardware startup or hackathon project site.">
-<meta name="theme-color" content="#0b1430">
+<meta name="description" content="SignBridge AI turns signs into full spoken sentences and speech into subtitles. Made in Bishkek for deaf and hard-of-hearing people.">
+<meta name="theme-color" content="#221E66">
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/brand.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f7fc,#0a1020);--card:light-dark(#ffffff,#121a30);--ink:light-dark(#0b1430,#eef3ff);--mute:light-dark(#4b5876,#a3b2d1);--line:light-dark(#dde5f2,#243052);--navy:#0b1430;--navy2:#13204a;--teal:#3fd1bf;--tealD:light-dark(#0b7d70,#3fd1bf);--coral:#ff6b4a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(32px,4.4vw,50px);max-width:18ch;text-wrap:balance}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--wool);color:var(--indigo);font:400 18px/1.6 var(--text);overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(34px,4.7vw,66px);line-height:1.06}
+h2{font-size:clamp(28px,3.5vw,48px);line-height:1.12}
+h3{font-size:22px;line-height:1.25;font-weight:700}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-section{padding:68px 0}
-.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px 48px;align-items:end}
-.head .lead{margin:0 0 4px}
-@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}section{padding:56px 0}}
-.lead{color:var(--mute);max-width:60ch;margin:16px 0 0;font-size:18px}
-.kick{color:var(--tealD);font-weight:500;font-size:15px;margin:0 0 12px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--marigold);outline-offset:3px}
+.w{max-width:1280px;margin:0 auto;padding:0 28px}
+.sec{padding:88px 0}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px 56px;align-items:end}
+.two p{max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 24px;border:0;border-radius:27px;background:var(--marigold);color:var(--indigo);font-weight:700;text-decoration:none;--a:var(--indigo);--b:var(--marigold)}
+.btn:hover{background:#ffc655}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:var(--indigo);color:var(--wool)}
+.nav .w{display:flex;align-items:center;gap:26px;height:68px}
+.logo{display:flex;align-items:center;gap:11px;margin-right:auto;font:700 19px/1 var(--display);letter-spacing:-.03em;text-decoration:none;--a:var(--marigold);--m:var(--sky)}
+.logo svg{width:36px;height:36px}
+.nav .l{display:flex;gap:24px;font-weight:500;font-size:16px}
+.nav .l a{text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}
+.nav .l a:hover{border-color:var(--marigold)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+/* hero */
+.hero{background:var(--madder);color:var(--wool)}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1720px;margin:0 auto}
+.ht{padding:64px 48px 56px max(28px,calc((100vw - 1280px)/2 + 28px));display:flex;flex-direction:column;justify-content:center;gap:26px;align-items:flex-start}
+@media(min-width:1720px){.ht{padding-left:80px}}
+.ht p{font-size:20px;max-width:40ch}
+.quilt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+.tile{border:0;padding:0;position:relative;background:var(--b);min-height:260px;overflow:hidden;color:var(--a);display:block}
+.tile svg{position:absolute;inset:30px 0 -6px;width:100%;height:calc(100% - 24px);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.tile span{position:absolute;left:14px;top:11px;font-weight:700;font-size:16px;line-height:1.2;color:var(--t)}
+.tile:hover svg{transform:translateY(-5%)}
+.tile:active svg{transform:translateY(-8%) rotate(-3deg)}
+.tile:focus-visible{outline-offset:-6px}
+.say{background:var(--indigo);color:var(--wool)}
+.say .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding-top:26px;padding-bottom:28px}
+.say .words{display:flex;flex-wrap:wrap;gap:8px;min-height:36px;grid-column:1/-1;align-items:center;font-size:16px}
+.say .words i{font-style:normal;font-weight:700;padding:4px 12px;border-radius:8px;background:var(--b);color:var(--t)}
+.say output{display:block;font:600 clamp(22px,2.9vw,38px)/1.25 var(--display);letter-spacing:-.03em;min-height:1.25em}
+.say .acts{display:flex;gap:10px}
+.say .clr{border:2px solid #6863b8;background:none;border-radius:27px;padding:0 20px;font-weight:600}
+/* scale of the problem */
+.fact{font:500 clamp(24px,3vw,40px)/1.34 var(--display);letter-spacing:-.03em;max-width:27em}
+.src{margin-top:18px;font-size:15px;color:#55529a}
+/* impact quilt */
+.imp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));color:var(--a)}
+.p{background:var(--b);color:var(--t);padding:38px 40px 36px;display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:20px 28px;align-items:center}
+.p:nth-child(1),.p:nth-child(4){grid-column:span 7}.p:nth-child(2),.p:nth-child(3){grid-column:span 5}
+.p>svg{width:168px;height:168px;justify-self:end}
+.p h3{font:700 clamp(22px,2vw,30px)/1.15 var(--display);letter-spacing:-.03em;margin-bottom:10px}
+.p q{display:block;margin-top:16px;font-weight:700;font-size:20px;line-height:1.35}
+/* conversation steps */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px}
+.steps li{padding:0 26px 0 0}
+.steps li:last-child{padding-right:0}
+.steps .pic{height:190px;background:var(--b);margin-right:-26px;position:relative;overflow:hidden}
+.steps li:last-child .pic{margin-right:0}
+.steps .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.steps .pic .bub{position:absolute;left:18px;right:18px;top:50%;transform:translateY(-50%);background:var(--a);color:var(--b);padding:16px 18px;border-radius:20px 20px 20px 4px;font-weight:700;font-size:19px;line-height:1.3}
+.steps .pic .bub.r{border-radius:20px 20px 4px 20px}
+.steps h3{margin:20px 0 6px}
+/* yarn */
+.yarn{background:var(--indigo);color:var(--wool)}
+.yarn .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.yarn .g>div>p{margin-top:20px;max-width:50ch}
+.yarn svg.y{width:100%;height:auto;display:block}
+.yarn dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:56px 0 0}
+.yarn dt{font-weight:700;font-size:20px;color:var(--marigold);margin-bottom:6px}
+.yarn dd{margin:0;font-size:17px}
+/* bracelet */
+.lab{--c:var(--madder);display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr) minmax(0,310px);margin-top:40px;background:var(--indigo);color:var(--wool)}
+.sc{display:grid}
+.sc button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;text-align:left;border:0;background:none;padding:14px 20px;--a:var(--wool);--b:var(--indigo)}
+.sc button svg{width:40px;height:40px}
+.sc b{display:block;font-size:18px;line-height:1.2}
+.sc small{display:block;font-size:15px;line-height:1.35;opacity:.85}
+.sc button:hover{background:#322d80}
+.sc button[aria-pressed=true]{background:var(--c);color:var(--k);--a:var(--k);--b:var(--c)}
+.sc button:focus-visible,.mid button:focus-visible{outline-offset:-5px}
+.mid{background:var(--c);color:var(--k);position:relative;display:flex;flex-direction:column;transition:background .3s}
+.stage{position:relative;flex:1;min-height:380px;touch-action:pan-y;cursor:grab}
+.stage canvas{display:block;position:absolute;inset:0;width:100%!important;height:100%!important}
+.loading{position:absolute;inset:0;display:grid;place-items:center}
+.lbl{position:absolute;transform:translate(-50%,-100%);background:var(--wool);color:var(--indigo);font-weight:600;font-size:14px;padding:4px 11px;border-radius:14px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .3s}
+.lbl.on{opacity:1}
+.tool{position:absolute;left:18px;right:18px;top:16px;display:flex;gap:18px;z-index:2}
+.tool button{border:0;background:none;padding:6px 0;font-weight:700;font-size:16px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.vib{padding:0 22px 22px}
+.vib p{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:10px}
+.bars{display:flex;gap:7px;height:34px;align-items:center}
+.bars i{display:block;height:10px;border-radius:5px;background:var(--k);opacity:.45}
+.bars i.on{height:34px;opacity:1}
+.scr{padding:26px 26px 22px;display:flex;flex-direction:column;--a:var(--c);--b:var(--indigo)}
+.scr>svg{width:72px;height:72px}
+.scr h3{font:700 23px/1.2 var(--display);letter-spacing:-.03em;margin:18px 0 10px}
+.scr p{font-size:17px;line-height:1.5}
+.scr ol{margin:auto 0 0;padding:18px 0 0 22px;font-size:16px;line-height:1.4}
+.scr li{padding:5px 0 5px 4px}.scr li::marker{font-weight:700;color:var(--marigold)}
+.under{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-top:16px;font-size:16px}
+.under button{border:2px solid var(--indigo);background:none;border-radius:22px;min-height:44px;padding:0 18px;font-weight:700}
+.make{list-style:none;counter-reset:m;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:44px}
+.make li{counter-increment:m;font-size:17px;line-height:1.5}
+.make b{display:block;font-size:20px;line-height:1.25;margin-bottom:4px}
+.make b::before{content:counter(m) ". "}
+/* compare */
+.cmpw{overflow-x:auto;margin-top:40px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:18px}
+th,td{text-align:left;padding:18px 20px 18px 0;border-top:2px solid var(--indigo);vertical-align:top;font-weight:400}
+thead th{border:0;font-weight:700;padding-bottom:12px}
+tbody th{font-weight:700}
+td:last-child,thead th:last-child{background:var(--sky);padding-left:20px;font-weight:700}
+/* plan */
+.plan{background:var(--marigold)}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin-top:40px}
+.lists ul{padding:0;list-style:none;margin-top:12px}
+.lists li{padding:9px 0;border-top:2px solid rgba(34,30,102,.25)}
+.lists h3{font:700 24px/1.2 var(--display);letter-spacing:-.03em}
+.weeks{margin-top:48px;display:grid;gap:10px}
+.wk{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;font-size:17px}
+.wk div{position:relative;height:40px;background:rgba(34,30,102,.1)}
+.wk i{position:absolute;inset:0 auto 0 0;background:var(--indigo)}
+.wk em{position:absolute;top:0;line-height:40px;font-style:normal;font-weight:600;white-space:nowrap;padding:0 12px}
+/* team */
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--indigo)}
+.team div{background:var(--b);color:var(--t);padding:22px 20px 0;overflow:hidden}
+.team b{display:block;font:700 clamp(15px,1.35vw,20px)/1.2 var(--display);letter-spacing:-.04em;overflow-wrap:anywhere}
+.team span{font-size:18px;display:block;min-height:1.6em}
+.team svg{display:block;width:100%;aspect-ratio:200/235;margin-top:10px}
+footer{background:var(--indigo);color:var(--wool);padding:40px 0}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+/* small screens */
+@media(max-width:1040px){
+ .nav .l{display:none}
+ .hg{grid-template-columns:minmax(0,1fr)}.ht{padding:44px 28px}
+ .lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mid{grid-column:1/-1;grid-row:1}
+ .imp{grid-template-columns:minmax(0,1fr)}.p:nth-child(n){grid-column:auto}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.steps li:nth-child(2) .pic{margin-right:0}
+ .yarn dl,.make{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ body{font-size:17px}.w{padding:0 20px}.sec{padding:60px 0}.ht{padding:36px 20px}.ht p{font-size:18px}
+ .logo{font-size:17px}.nav .btn{padding:0 14px;font-size:15px}
+ .two,.yarn .g,.lists{grid-template-columns:minmax(0,1fr);gap:20px}
+ .tile{min-height:158px}.tile span{font-size:14px;left:10px;top:8px}.tile svg{inset:24px 0 -4px;height:calc(100% - 20px)}
+ .say .w{grid-template-columns:minmax(0,1fr)}
+ .p{padding:28px 20px;grid-template-columns:minmax(0,1fr) 92px;align-items:start}.p>svg{width:92px;height:92px}
+ .steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0}.steps .pic{margin:0!important}
+ .lab{grid-template-columns:minmax(0,1fr);margin-left:-20px;margin-right:-20px}.stage{min-height:340px}.mid{grid-row:auto;order:1}.sc{order:2}.scr{order:3}
+ .yarn dl,.make{gap:22px 20px}
+ table{min-width:0;font-size:15px;line-height:1.35}th,td{padding:13px 8px 13px 0}td:last-child,thead th:last-child{padding-left:9px}
+ .wk{grid-template-columns:minmax(0,1fr);gap:3px}.wk em{font-size:15px;padding:0 8px}
+ .team{grid-template-columns:repeat(2,minmax(0,1fr))}.team div:last-child{grid-column:1/-1}.team div:last-child svg{width:50%}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<nav class="nav" aria-label="Main"><div class="w">
+  <a class="logo" href="#top"><svg aria-hidden="true"><use href="../assets/art.svg#i-mark"/></svg>SignBridge</a>
+  <div class="l"><a href="#impact">Who it helps</a><a href="#how">How it works</a><a href="#ai">The AI</a><a href="#bracelet">Bracelet</a><a href="#plan">Plan</a><a href="#team">Team</a></div>
+  <a class="btn" href="../">Open translator</a>
+</div></nav>
 
-<style>
-nav{position:sticky;top:0;z-index:10;background:rgba(11,20,48,.92);backdrop-filter:saturate(1.4) blur(10px);color:#fff;border-bottom:1px solid #1c2a55}
-nav .wrap{display:flex;align-items:center;gap:22px;height:62px}
-.logo{display:flex;align-items:center;gap:10px;font:700 20px "Inter Tight";margin-right:auto;text-decoration:none}
-.logo i{width:30px;height:30px;border-radius:9px;background:var(--teal);display:grid;place-items:center}
-.logo em{font-style:normal;color:var(--teal)}
-nav .links{display:flex;gap:22px;font-size:15px}
-nav .links a{text-decoration:none;color:#b9c7e6;padding:8px 0}
-nav .links a:hover,nav .links a:focus-visible{color:#fff}
-nav .try{background:var(--teal);color:#062a26;text-decoration:none;font-weight:500;font-size:15px;padding:9px 16px;border-radius:10px}
-@media(max-width:820px){nav .links{display:none}}
-</style>
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="logo" href="#top"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#062a26" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h3l2-5 4 10 2-5h5"/></svg></i>SignBridge <em>AI</em></a>
-    <div class="links"><a href="#impact">Impact</a><a href="#how">How it works</a><a href="#ai">AI</a><a href="#bracelet">Bracelet</a><a href="#plan">Plan</a><a href="#team">Team</a></div>
-    <a class="try" href="../">Open translator</a>
-  </div>
-</nav>
-
-<style>
-.hero{background:var(--navy);color:#fff;padding:48px 0 0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.hero .wrap.p2{display:block}
-.hero h1{font-size:clamp(42px,6.4vw,74px);max-width:11ch}
-.hero h1 span{color:var(--teal)}
-.hero p{color:#b9c7e6;max-width:44ch;margin:22px 0 28px;font-size:18px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;text-decoration:none;border:0;font:500 16px Inter,sans-serif;cursor:pointer}
-.btn.p{background:var(--teal);color:#062a26}
-.btn.g{background:transparent;color:#fff;border:1px solid #33457a}
-.btn:focus-visible,.sig button:focus-visible,.tool button:focus-visible{outline:3px solid #ffb39f;outline-offset:2px}
-.stage{position:relative;height:min(62vh,560px);min-height:380px;touch-action:none;cursor:grab}
-.stage canvas{display:block;width:100%;height:100%}
-.loading{position:absolute;inset:0;display:grid;place-items:center;color:#8fa2cc}
-.lbl{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#0b1430;font:500 13px Inter;padding:5px 11px;border-radius:999px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .3s}
-.lbl.on{opacity:1}
-.hint{position:absolute;right:8px;bottom:10px;font-size:13px;color:#8fa2cc;pointer-events:none}
-.panel{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;border-top:1px solid #1c2a55;margin-top:8px;padding:18px 0 22px}
-.sig,.tool{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.sig span{color:#8fa2cc;font-size:14px;margin-right:4px}
-.sig button,.tool button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #33457a;background:#13204a;color:#fff;font:500 15px Inter;cursor:pointer}
-.sig button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
-.tool button[aria-pressed=true]{background:#fff;color:#0b1430;border-color:#fff}
-#sigOut{color:var(--teal);font-size:14px;min-height:20px;width:100%}
-</style>
-<style>
-.top{background:var(--navy);color:#fff;padding:56px 0 64px;overflow:hidden;position:relative}
-.top::before{content:"";position:absolute;inset:auto -20% -40% 40%;height:520px;background:radial-gradient(closest-side,rgba(63,209,191,.28),transparent);pointer-events:none}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center;position:relative}
-@media(max-width:900px){.top .wrap{grid-template-columns:minmax(0,1fr)}.top{padding:36px 0 44px}}
-.top h1{font-size:clamp(40px,6.2vw,72px);max-width:12ch}
-.top h1 span{color:var(--teal)}
-.top p.sub{color:#c3d0ee;max-width:46ch;margin:20px 0 26px;font-size:19px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.badges span{border:1px solid #33457a;border-radius:999px;padding:6px 12px;font-size:14px;color:#c3d0ee}
-.demo{max-width:360px;width:100%;margin:0 auto}
-.demo .g1,.demo .g2,.demo .sent{opacity:0;animation:show 6s infinite}
-.demo .g2{animation-delay:.9s}.demo .sent{animation-delay:2s}
-@keyframes show{0%{opacity:0;transform:translateY(8px)}8%,78%{opacity:1;transform:none}90%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.demo .g1,.demo .g2,.demo .sent{opacity:1;animation:none}}
-</style>
-<header class="top" id="top">
-  <div class="wrap">
-    <div>
-      <h1>Your signs, <span>in full sentences.</span></h1>
-      <p class="sub">SignBridge AI helps deaf and hard-of-hearing people in Kyrgyzstan talk with anyone. Show a few signs, and the phone says a clear sentence. The other person just talks, and their words appear as subtitles.</p>
-      <div class="cta">
-        <a class="btn p" href="../">📷 Open the translator</a>
-        <a class="btn g" href="#impact">Who it helps</a>
-      </div>
-      <div class="badges"><span>Works in the browser</span><span>Installs like an app</span><span>Camera stays on your phone</span></div>
+<header class="hero" id="top">
+  <div class="hg">
+    <div class="ht">
+      <h1>Hands say it.<br>Everyone<br>hears it.</h1>
+      <p>SignBridge turns signs into full spoken sentences, and speech into subtitles. It is made in Bishkek for deaf and hard-of-hearing people, and for everyone they talk to.</p>
+      <a class="btn" href="../"><svg class="ic" aria-hidden="true"><use href="../assets/art.svg#i-camera"/></svg>Try it with your camera</a>
+      <p style="font-size:17px">Or tap the hands and build a sentence.</p>
     </div>
-    <svg class="demo" viewBox="0 0 360 520" role="img" aria-label="Phone showing two signs, PHARMACY and WHERE, turned into the sentence: Where is the pharmacy?">
-      <rect x="30" y="6" width="300" height="508" rx="44" fill="#060d22" stroke="#33457a" stroke-width="2"/>
-      <rect x="44" y="20" width="272" height="480" rx="34" fill="#13204a"/>
-      <rect x="58" y="44" width="244" height="190" rx="20" fill="#0a1226"/>
-      <g stroke="#3fd1bf" stroke-width="3" stroke-linecap="round" fill="none"><path d="M180 214 L180 178 M180 178 L156 152 L148 126 L144 108 M180 178 L170 136 L168 108 L167 88 M180 178 L182 132 L184 102 L186 80 M180 178 L196 136 L202 110 L206 90 M180 178 L208 152 L220 138 L230 124"/></g>
-      <g fill="#ff6b4a"><circle cx="180" cy="214" r="5"/><circle cx="180" cy="178" r="5"/><circle cx="144" cy="108" r="4"/><circle cx="167" cy="88" r="4"/><circle cx="186" cy="80" r="4"/><circle cx="206" cy="90" r="4"/><circle cx="230" cy="124" r="4"/></g>
-      <text x="72" y="270" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#8fa2cc" letter-spacing="1.5">SIGN WORDS</text>
-      <g class="g1"><rect x="70" y="282" width="104" height="36" rx="10" fill="#0b1430" stroke="#33457a"/><text x="122" y="306" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="14" font-weight="700" fill="#fff">PHARMACY</text></g>
-      <g class="g2"><rect x="182" y="282" width="80" height="36" rx="10" fill="#0b1430" stroke="#33457a"/><text x="222" y="306" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="14" font-weight="700" fill="#fff">WHERE</text></g>
-      <g class="sent"><rect x="62" y="338" width="236" height="104" rx="18" fill="#3fd1bf"/>
-        <text x="80" y="364" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#0b4f47" letter-spacing="1.5">✨ SENTENCE</text>
-        <text x="80" y="394" font-family="Inter Tight,sans-serif" font-size="22" font-weight="800" fill="#062a26">Where is the</text>
-        <text x="80" y="422" font-family="Inter Tight,sans-serif" font-size="22" font-weight="800" fill="#062a26">pharmacy? 🔊</text></g>
-      <rect x="62" y="456" width="236" height="30" rx="12" fill="#1c2a55"/><text x="180" y="476" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#c3d0ee">Pharmacist: "Next to the bank."</text>
-    </svg>
+    <div class="quilt" id="quilt" role="group" aria-label="Tap sample signs to build a sentence"><button class="tile" data-s="HELLO" style="--a:#C61F43;--b:#F7B32B;--t:#221E66"><svg class="art" aria-hidden="true"><use href="../assets/art.svg#h-palm"/></svg><span>Hello</span></button><button class="tile" data-s="HELP_ME" style="--a:#F2F3FA;--b:#221E66;--t:#F2F3FA"><svg class="art" aria-hidden="true"><use href="../assets/art.svg#h-help"/></svg><span>Help me</span></button><button class="tile" data-s="THANKS" style="--a:#221E66;--b:#2FB4B2;--t:#221E66"><svg class="art" aria-hidden="true"><use href="../assets/art.svg#h-two"/></svg><span>Thank you</span></button><button class="tile" data-s="MEET" style="--a:#F7B32B;--b:#221E66;--t:#F2F3FA"><svg class="art" aria-hidden="true"><use href="../assets/art.svg#h-points"/></svg><span>Let's meet</span></button><button class="tile" data-s="YES" style="--a:#221E66;--b:#F7B32B;--t:#221E66"><svg class="art" aria-hidden="true"><use href="../assets/art.svg#h-up"/></svg><span>Yes</span></button><button class="tile" data-s="WAIT" style="--a:#C61F43;--b:#F2F3FA;--t:#221E66"><svg class="art" aria-hidden="true"><use href="../assets/art.svg#h-point"/></svg><span>Wait</span></button></div>
   </div>
+  <div class="say"><div class="w">
+    <div class="words" id="words" aria-hidden="true"></div>
+    <output id="sent" aria-live="polite"></output>
+    <div class="acts"><button class="btn" id="sayBtn"><svg class="ic" aria-hidden="true"><use href="../assets/art.svg#i-speak"/></svg>Say it</button><button class="clr" id="clrBtn">Clear</button></div>
+  </div></div>
 </header>
 
-<style>
-.stats{background:var(--card);border-bottom:1px solid var(--line)}
-.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0}
-.stat{padding:28px 20px;border-left:1px solid var(--line)}
-.stat:first-child{border-left:0}
-.stat b{display:block;font:700 clamp(32px,4vw,44px)/1 "Inter Tight";color:var(--ink)}
-.stat span{display:block;color:var(--mute);font-size:15px;margin-top:8px}
-@media(max-width:600px){.stats .wrap{grid-template-columns:1fr 1fr}.stat{padding:20px 14px;border-left:0;border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}.stat:nth-child(even){border-left:1px solid var(--line)}}
-.src{font-size:13px;color:var(--mute);padding:0 20px 16px}
-</style>
-<div class="stats">
-  <div class="wrap">
-    <div class="stat"><b>~5,000</b><span>people with hearing impairments in Kyrgyzstan</span></div>
-    <div class="stat"><b>3 ways</b><span>signs → voice, speech → text, text → touch</span></div>
-    <div class="stat"><b>0 installs</b><span>opens in any browser by link or QR code</span></div>
-    <div class="stat"><b>15–20</b><span>basic signs in our first model</span></div>
-  </div>
-  <div class="wrap"><p class="src">Source for the first figure: Kyrgyz Society of the Blind and Deaf, via UNDP Kyrgyzstan (2020).</p></div>
-</div>
+<section class="sec"><div class="w">
+  <p class="fact">About 5,000 people in Kyrgyzstan live with a hearing impairment. Few people around them know sign language, so a simple question at a counter can become a problem.</p>
+  <p class="src">Number: Kyrgyz Society of the Blind and Deaf, via UNDP Kyrgyzstan, 2020.</p>
+</div></section>
 
-
-<style>
-#impact .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}
-.case{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
-.case .e{font-size:34px;line-height:1}
-.case h3{font-size:21px;margin:14px 0 8px}
-.case p{margin:0;color:var(--mute);font-size:16px}
-.case .say{margin-top:14px;background:light-dark(#e8f8f5,#0f2a2b);border-radius:14px;padding:10px 12px;font-weight:500;font-size:15px;color:var(--ink)}
-.case .say small{display:block;color:var(--mute);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
-</style>
-<section id="impact">
-  <div class="wrap">
-    <div class="head"><div><p class="kick">Impact</p><h2>Everyday moments that are hard today</h2></div><p class="lead">Few people know sign language, and interpreters are rare. These are the places where a deaf person most often gets stuck, and where SignBridge is meant to help.</p></div>
-    <div class="cases">
-      <div class="case"><div class="e" aria-hidden="true">💊</div><h3>At the pharmacy</h3><p>Ask for medicine without writing notes back and forth.</p><div class="say"><small>Signs → sentence</small>MEDICINE · NEED → "I need medicine."</div></div>
-      <div class="case"><div class="e" aria-hidden="true">🩺</div><h3>At the clinic</h3><p>Tell the doctor what hurts, and read the doctor's answer as subtitles.</p><div class="say"><small>Signs → sentence</small>PAIN · DOCTOR → "I'm in pain. I need a doctor."</div></div>
-      <div class="case"><div class="e" aria-hidden="true">🆘</div><h3>In an emergency</h3><p>One tap says "I can't hear, I need help" out loud and shows it in big letters.</p><div class="say"><small>Help button</small>"I can't hear. I need help."</div></div>
-      <div class="case"><div class="e" aria-hidden="true">🏛</div><h3>At public offices</h3><p>Staff can scan a QR code at the counter and start talking in seconds.</p><div class="say"><small>Planned</small>QR code at the counter</div></div>
-    </div>
+<section id="impact" aria-label="Who it helps">
+  <div class="horns" style="--g:#F2F3FA;--p:#C61F43"></div>
+  <div class="imp">
+    <div class="p" style="--a:#F2F3FA;--b:#C61F43;--t:#F2F3FA"><div><h3>At the pharmacy</h3><p>No more passing notes back and forth. Two signs are enough to ask.</p><q>I need medicine.</q></div><svg class="x" aria-hidden="true"><use href="../assets/art.svg#i-bottle"/></svg></div>
+    <div class="p" style="--a:#221E66;--b:#2FB4B2;--t:#221E66"><div><h3>At the doctor</h3><p>Say what hurts, then read the doctor's answer as subtitles.</p><q>I'm in pain. I need a doctor.</q></div><svg class="x" aria-hidden="true"><use href="../assets/art.svg#i-doctor"/></svg></div>
+    <div class="p" style="--a:#221E66;--b:#F7B32B;--t:#221E66"><div><h3>In an emergency</h3><p>One tap says it out loud and shows it in huge letters.</p><q>I can't hear. I need help.</q></div><svg class="x" aria-hidden="true"><use href="../assets/art.svg#i-ambulance"/></svg></div>
+    <div class="p" style="--a:#F7B32B;--b:#221E66;--t:#F2F3FA"><div><h3>At a public office</h3><p>Planned: a QR code on the counter. Staff scan it, and the conversation starts without installing anything.</p></div><svg class="x" aria-hidden="true"><use href="../assets/art.svg#i-qr"/></svg></div>
   </div>
 </section>
 
-<style>
-.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:40px}
-@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}}
-.steps{display:grid;gap:14px}
-.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.step .n{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;font:700 20px "Inter Tight"}
-.step h3{font-size:22px;margin:2px 0 6px}
-.step p{margin:0;color:var(--mute)}
-.phone{max-width:420px;margin:0 auto;width:100%}
-.ex{margin-top:16px;border-left:4px solid var(--tealD);padding:4px 0 4px 16px;color:var(--mute)}
-</style>
-<section id="how">
-  <div class="wrap">
-    <div class="head"><div><p class="kick">How it works</p><h2>Signs in, sentences out</h2></div><p class="lead">Few people know sign language and interpreters are rare, so a trip to a pharmacy, a clinic or a shop becomes hard. SignBridge puts an interpreter in your pocket.</p></div>
-    <div class="how">
-      <svg class="phone" viewBox="0 0 420 440" role="img" aria-label="A phone camera tracks 21 points of a hand and shows the translated sentence">
-        <rect x="110" y="10" width="200" height="420" rx="34" fill="#0b1430"/>
-        <rect x="122" y="22" width="176" height="396" rx="26" fill="#13204a"/>
-        <rect x="134" y="52" width="152" height="230" rx="16" fill="#0a1226"/>
-        <g stroke="#3fd1bf" stroke-width="3" stroke-linecap="round" fill="none"><path d="M210 262 L210 222 M210 222 L184 192 L174 162 L168 140 M210 222 L198 172 L194 138 L192 112 M210 222 L212 168 L214 130 L216 102 M210 222 L228 172 L234 140 L238 116 M210 222 L242 192 L254 174 L264 158"/></g>
-        <g fill="#ff6b4a"><circle cx="210" cy="262" r="5"/><circle cx="210" cy="222" r="5"/><circle cx="184" cy="192" r="4"/><circle cx="174" cy="162" r="4"/><circle cx="168" cy="140" r="4"/><circle cx="198" cy="172" r="4"/><circle cx="194" cy="138" r="4"/><circle cx="192" cy="112" r="4"/><circle cx="212" cy="168" r="4"/><circle cx="214" cy="130" r="4"/><circle cx="216" cy="102" r="4"/><circle cx="228" cy="172" r="4"/><circle cx="234" cy="140" r="4"/><circle cx="238" cy="116" r="4"/><circle cx="242" cy="192" r="4"/><circle cx="254" cy="174" r="4"/><circle cx="264" cy="158" r="4"/></g>
-        <rect x="134" y="296" width="152" height="64" rx="14" fill="#3fd1bf"/>
-        <text x="210" y="322" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="15" font-weight="700" fill="#062a26">"I have a headache,</text>
-        <text x="210" y="342" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="15" font-weight="700" fill="#062a26">I need medicine."</text>
-        <rect x="134" y="372" width="152" height="30" rx="10" fill="#1c2a55"/><text x="210" y="392" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#b9c7e6">Pharmacist: "Here you go."</text>
-        <g fill="none" stroke="#ff6b4a" stroke-width="3" stroke-linecap="round"><path d="M330 300 q14 -16 0 -32"/><path d="M348 314 q28 -32 0 -64"/><path d="M366 328 q42 -48 0 -96"/></g>
-        <rect x="10" y="96" width="84" height="32" rx="16" fill="#3fd1bf"/><text x="52" y="117" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#062a26">21 points</text>
-        <rect x="0" y="146" width="96" height="32" rx="16" fill="#0b1430"/><text x="48" y="167" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#fff">our model</text>
-      </svg>
-      <div>
-        <div class="steps">
-          <div class="step"><div class="n" style="background:#1565c0">1</div><div><h3>Sign, then pause</h3><p>The camera reads both hands. Each sign becomes a word. When you lower your hands, the words become a full sentence that the phone says out loud.</p></div></div>
-          <div class="step"><div class="n" style="background:#0b7d70">2</div><div><h3>Speech → subtitles</h3><p>The other person just talks. Their words appear on the screen.</p></div></div>
-          <div class="step"><div class="n" style="background:#7c3aed">3</div><div><h3>Check before it speaks</h3><p>The sentence appears first. The signer can fix it or show it in big letters before anything is said.</p></div></div>
-        </div>
-        <p class="ex">A deaf person signs PHARMACY and WHERE. The phone says "Where is the pharmacy?", and the answer appears as text. Both sides see the whole conversation on one screen.</p>
+<section class="sec" id="how"><div class="w">
+  <div class="two"><h2>One conversation, both directions</h2><p>The signer stays in control. The sentence appears on screen first and can be corrected, and only then does the phone speak.</p></div>
+  <ol class="steps">
+    <li><div class="pic" style="--a:#C61F43;--b:#F7B32B;--t:#221E66"><svg class="art" aria-hidden="true"><use href="../assets/art.svg#h-palm"/></svg></div><h3>Show your signs</h3><p>The camera follows both hands. Every sign becomes a word.</p></li>
+    <li><div class="pic" style="--a:#F2F3FA;--b:#221E66;--t:#F2F3FA"><svg class="art" aria-hidden="true"><use href="../assets/art.svg#h-fist"/></svg></div><h3>Lower your hands</h3><p>A short pause tells SignBridge that the phrase is finished.</p></li>
+    <li><div class="pic" style="--a:#F2F3FA;--b:#C61F43;--t:#F2F3FA"><div class="bub">Where is the pharmacy?</div></div><h3>Check and speak</h3><p>The words become a sentence. Fix it if needed, then play it.</p></li>
+    <li><div class="pic" style="--a:#221E66;--b:#2FB4B2;--t:#221E66"><div class="bub r">Next to the bank, on the left.</div></div><h3>Read the answer</h3><p>The other person simply talks. Their words appear as text.</p></li>
+  </ol>
+</div></section>
+
+<div class="horns" style="--g:#F2F3FA;--p:#221E66"></div>
+<section class="sec yarn" id="ai"><div class="w">
+  <div class="g">
+    <div><h2>Signs don't come in sentence order</h2><p>Recognizing one sign is the easy part. Sign languages put words in a different order and skip small words like “is” and “the”. SignBridge has to thread the signs into a sentence that a hearing person understands right away.</p></div>
+    <svg class="y" viewBox="0 0 600 400" role="img" aria-label="The signs PHARMACY and WHERE cross over and become the sentence: Where is the pharmacy?">
+      <g fill="none" stroke-width="11" stroke-linecap="round"><path d="M450 94C450 210 85 170 85 292" stroke="#F7B32B"/><path d="M145 94C145 215 404 165 404 292" stroke="#221E66" stroke-width="25"/><path d="M145 94C145 215 404 165 404 292" stroke="#C61F43"/></g>
+      <g font-family="Onest,sans-serif" font-weight="700" font-size="30" text-anchor="middle"><rect x="20" y="16" width="250" height="78" fill="#C61F43"/><text x="145" y="66" fill="#F2F3FA">PHARMACY</text><rect x="350" y="16" width="200" height="78" fill="#F7B32B"/><text x="450" y="66" fill="#221E66">WHERE</text></g>
+      <g font-family="Unbounded,sans-serif" font-weight="700" font-size="35" letter-spacing="-1.4"><text x="14" y="345" fill="#F7B32B">Where</text><text x="162" y="345" fill="#F2F3FA" font-weight="400">is the</text><text x="272" y="345" fill="#FF8CA3">pharmacy?</text></g>
+      <path d="M164 368H254" stroke="#2FB4B2" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 14"/><text x="209" y="396" fill="#2FB4B2" font-family="Onest,sans-serif" font-size="20" font-weight="600" text-anchor="middle">added by SignBridge</text>
+    </svg>
+  </div>
+  <dl>
+    <div><dt>Hand tracking</dt><dd>MediaPipe finds 21 points on each hand, inside the browser. The video never leaves the phone.</dd></div>
+    <div><dt>Our sign model</dt><dd>In progress: trained on videos we record, starting with 15–20 signs. The demo uses sample hand shapes for now.</dd></div>
+    <div><dt>Sentence builder</dt><dd>Grammar rules do the threading today. A language model is the next step.</dd></div>
+    <div><dt>Voice and subtitles</dt><dd>The browser speaks and listens in Russian and English. Kyrgyz subtitles are in beta.</dd></div>
+  </dl>
+</div></section>
+
+<section class="sec" id="bracelet"><div class="w">
+  <div class="two"><h2>An extra: alerts you can feel</h2><p>The app comes first. For people who can neither see nor hear, we plan a small bracelet that turns important moments into vibration. Choose a situation to see how it would work.</p></div>
+  <div class="lab" id="lab">
+    <div class="sc" id="sc" role="group" aria-label="Choose a situation"></div>
+    <div class="mid">
+      <div class="tool"><button id="bExplode" aria-pressed="false">Look inside</button><button id="bSpin" aria-pressed="true">Auto-rotate</button></div>
+      <div class="stage" id="stage" role="img" aria-label="3D model of the bracelet: a wool-white band with a red horn pattern and a small dark case. It opens to show the board, the vibration motor and the battery. Drag to rotate.">
+        <div class="loading" id="loading">Loading 3D model…</div>
+        <div class="lbl" id="l0">Display</div><div class="lbl" id="l1">ESP32 board</div><div class="lbl" id="l2">Vibration motor</div><div class="lbl" id="l3">Battery</div>
       </div>
+      <div class="vib"><p><span>Vibration</span><span id="patName"></span></p><div class="bars" id="bars" aria-hidden="true"></div></div>
     </div>
+    <div class="scr"><svg aria-hidden="true"><use id="phIco" href=""/></svg><h3 id="phT"></h3><p id="phP"></p><ol id="phF"></ol></div>
   </div>
-</section>
+  <div class="under"><span>All of these functions are planned. On an Android phone, tap a situation to feel its pattern.</span><button id="auto" aria-pressed="true">Pause demo</button></div>
+  <ol class="make">
+    <li><b>Test on a breadboard</b>Board, motor and driver, without soldering.</li>
+    <li><b>Build at a MakerSpace</b>Solder with good tools and people who can help.</li>
+    <li><b>3D-print the case</b>Our <a href="https://github.com/Aisha-Orozbekova/Sign-Bridge-AI/tree/main/hardware">wiring and case files</a> are on GitHub.</li>
+    <li><b>Try it with real users</b>Ask which signals they need and can tell apart.</li>
+  </ol>
+</div></section>
 
-<style>
-#ai{background:var(--navy);color:#fff}
-#ai .lead{color:#b9c7e6}#ai .kick{color:var(--teal)}
-.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:40px;counter-reset:p}
-.pipe div{background:#13204a;border:1px solid #23346a;border-radius:20px;padding:22px;position:relative}
-.pipe div::before{counter-increment:p;content:counter(p);display:block;font:700 15px "Inter Tight";color:#8fa2cc;margin-bottom:22px}
-.pipe b{display:block;font:600 22px/1.15 "Inter Tight";margin-bottom:8px}
-.pipe span{color:#b9c7e6;font-size:15px}
-.pipe .own{background:var(--teal);border-color:var(--teal);color:#062a26}
-.pipe .own::before,.pipe .own span{color:#0b4f47}
-.priv{margin-top:20px;color:#b9c7e6;font-size:15px}
-</style>
-<section id="ai">
-  <div class="wrap">
-    <div class="head"><div><p class="kick">The AI</p><h2>The hard part: real sentences</h2></div><p class="lead">Recognizing one sign is the easy part. Sign languages use a different word order and leave out small words, so SignBridge has to turn a row of signs into a sentence a hearing person understands.</p></div>
-    <div class="pipe">
-      <div><b>Hand tracking</b><span>MediaPipe finds 21 points on each hand, right in the browser.</span></div>
-      <div class="own"><b>Our sign model</b><span>Trained on our own recordings of 15–20 basic signs, one and two hands.</span></div>
-      <div class="own"><b>Sentence builder</b><span>Pause detection ends the phrase. Grammar rules (now) and a language model (next) turn PHARMACY · WHERE into "Where is the pharmacy?"</span></div>
-      <div><b>Voice and subtitles</b><span>Browser speech tools speak and listen.</span></div>
-    </div>
-    <p class="priv">The signer always sees the sentence before it is spoken and can correct it, so the AI never speaks for someone without their OK. The video never leaves the phone: the app only works with hand points, not with the picture.</p>
+<section class="sec" style="padding-top:0"><div class="w">
+  <div class="two"><h2>Others exist. We found none for Kyrgyzstan.</h2><p>Large companies build for Russian and American signers. Local apps teach signs, but they don't translate a conversation.</p></div>
+  <div class="cmpw" tabindex="0" role="region" aria-label="Comparison table"><table>
+    <thead><tr><th><span style="position:absolute;clip-path:inset(50%)">Feature</span></th><th>Mira (Sber)</th><th>Google SL2T</th><th>SignBridge</th></tr></thead>
+    <tbody><tr><th>Sign language</th><td>Russian</td><td>American</td><td>Used in Kyrgyzstan, in progress</td></tr>
+    <tr><th>Kyrgyz subtitles</th><td>No</td><td>No</td><td>In beta</td></tr>
+    <tr><th>Opens in a browser</th><td>No</td><td>No</td><td>Yes</td></tr>
+    <tr><th>Bracelet for deafblind people</th><td>No</td><td>No</td><td>Planned</td></tr></tbody></table></div>
+</div></section>
+
+<section class="sec plan" id="plan"><div class="w">
+  <div class="two"><h2>What we'll show, and what comes later</h2><p>We promise only what we can demonstrate at the hackathon.</p></div>
+  <div class="lists">
+    <div><h3>For the hackathon</h3><ul><li>Web app that opens by link or QR code</li><li>15–20 signs, with one and two hands</li><li>Sentences from several signs, checked before speaking</li><li>Speech to subtitles, text to voice, emergency phrases</li><li>Bracelet prototype, if time allows</li></ul></div>
+    <div><h3>After it</h3><ul><li>Hundreds of signs, recorded with the deaf community</li><li>Full Kyrgyz voice</li><li>Android app in the Play Store</li><li>A comfortable finished bracelet</li><li>Pilots with clinics, schools and public offices</li></ul></div>
   </div>
-</section>
+  <div class="weeks" id="weeks"></div>
+</div></section>
 
-
-<style>
-.bracelet{padding:64px 0 60px;background:radial-gradient(900px 520px at 50% 46%,#1a2f6e 0,transparent 70%),var(--navy);color:#fff}
-.hero.bracelet .wrap{display:block}
-.bracelet .kick{color:var(--teal);margin:0 0 12px;font-size:15px}
-.bracelet p.lead{color:#c3d0ee;max-width:60ch;margin:0 0 4px}
-.lab{--c:#ff6b4a;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,300px);gap:16px;margin-top:30px;align-items:stretch}
-.sc{display:grid;gap:10px;align-content:stretch}
-.sc button{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:1px solid #26376e;background:#111c42;color:#fff;border-radius:18px;padding:11px 14px;font:inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.sc button:hover{background:#17255a}
-.sc button:focus-visible{outline:3px solid #ffb39f;outline-offset:2px}
-.sc .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:color-mix(in srgb,var(--k) 22%,transparent)}
-.sc b{display:block;font:600 17px/1.2 "Inter Tight",Inter,sans-serif}
-.sc small{display:block;color:#b9c7e6;font-size:13.5px;line-height:1.35;margin-top:2px}
-.sc button[aria-pressed=true]{background:color-mix(in srgb,var(--k) 20%,#111c42);border-color:var(--k)}
-.mid{position:relative;border:1px solid #26376e;border-radius:28px;overflow:hidden;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 26%,transparent),transparent 92%),#0d1738;display:flex;flex-direction:column;transition:background .4s}
-.mid .stage{flex:1;height:auto;min-height:350px}
-.mid .hint{right:16px;top:14px;bottom:auto}
-.mid .tool{position:absolute;left:14px;top:12px}
-.mid .tool button{min-height:38px;padding:0 13px;font-size:14px;background:rgba(19,32,74,.85)}
-.mid .tool button[aria-pressed=true]{background:#fff}
-.vib{padding:14px 18px 18px;border-top:1px solid #26376e;background:rgba(9,16,40,.6)}
-.vib .t{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#c3d0ee;margin-bottom:10px}
-.vib .t b{color:#fff;font-weight:600}
-.bars{display:flex;gap:7px;height:30px;align-items:center}
-.bars i{display:block;height:12px;border-radius:7px;background:color-mix(in srgb,var(--c) 40%,#1b2a5c);transition:height .08s,background .08s}
-.bars i.on{height:30px;background:var(--c)}
-.ph{border:1px solid #33457a;border-radius:34px;background:#060d22;padding:10px;display:flex}
-.scr{flex:1;border-radius:26px;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 30%,#13204a),#101a3d 62%);padding:16px;display:flex;flex-direction:column;transition:background .4s}
-.scr .bar1{display:flex;justify-content:space-between;font-size:12px;color:#c3d0ee}
-.scr .big{font-size:52px;line-height:1;margin:20px 0 12px}
-.scr h3{font-size:24px;line-height:1.12}
-.scr p{color:#dbe4fa;font-size:15px;line-height:1.45;margin:10px 0 18px}
-.flow{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:8px}
-.flow li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center;font-size:14px;line-height:1.3;background:rgba(6,13,34,.5);border-radius:12px;padding:8px 10px}
-.flow li span{width:26px;height:26px;border-radius:50%;background:var(--c);color:#0b1430;display:grid;place-items:center;font-weight:700;font-size:13px}
-.labfoot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:14px;color:#b9c7e6;font-size:14px}
-.labfoot button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #33457a;background:#13204a;color:#fff;font:500 14px Inter,sans-serif;cursor:pointer}
-.make{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px;padding:0;list-style:none}
-.make li{border-top:3px solid var(--teal);padding:14px 0 0}
-.make b{display:block;font:600 18px/1.2 "Inter Tight",Inter,sans-serif;margin-bottom:5px}
-.make span{color:#b9c7e6;font-size:15px;line-height:1.45;display:block}
-.make a{color:var(--teal)}
-@media(max-width:1080px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mid{grid-column:1/-1;grid-row:1}}
-@media(max-width:720px){.lab{grid-template-columns:minmax(0,1fr)}.sc{grid-row:2;grid-template-columns:1fr 1fr}.sc button{grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}.sc button:last-child{grid-column:1/-1}.mid .stage{min-height:320px}.make{grid-template-columns:1fr 1fr}}
-</style>
-<section class="hero bracelet" id="bracelet">
-  <div class="wrap">
-    <div class="head"><div><p class="kick">Optional module · concept demo</p><h2>Alerts you can feel on your wrist</h2></div><p class="lead">The app comes first. For people who can't see or hear, a small ESP32 bracelet is meant to turn important moments into vibration. Pick a situation and see what happens.</p></div>
-    <div class="lab" id="lab">
-      <div class="sc" id="sc" role="group" aria-label="Choose a situation"></div>
-      <div class="mid">
-        <div class="stage" id="stage" role="img" aria-label="Interactive 3D model of the SignBridge vibration bracelet: a navy silicone band with a dark case and a round glass display; it opens to show an ESP32 board, a vibration motor and a battery">
-          <div class="loading" id="loading">Loading 3D model…</div>
-          <div class="lbl" id="l0">Glass display</div>
-          <div class="lbl" id="l1">ESP32 + Bluetooth</div>
-          <div class="lbl" id="l2">Vibration motor</div>
-          <div class="lbl" id="l3">LiPo battery</div>
-          <div class="hint">Drag to rotate</div>
-        </div>
-        <div class="tool">
-          <button id="bExplode" aria-pressed="false">Look inside</button>
-          <button id="bSpin" aria-pressed="true">Auto-rotate</button>
-        </div>
-        <div class="vib"><div class="t"><b>Vibration pattern</b><span id="patName"></span></div><div class="bars" id="bars" aria-hidden="true"></div></div>
-      </div>
-      <div class="ph"><div class="scr"><div class="bar1"><span>12:40</span><span>SignBridge</span></div><div class="big" id="phIco" aria-hidden="true"></div><h3 id="phT"></h3><p id="phP"></p><ol class="flow" id="phF"></ol></div></div>
-    </div>
-    <div class="labfoot"><span>All these functions are planned. On an Android phone, tap a situation to feel its pattern.</span><button id="auto" aria-pressed="true">Pause demo</button></div>
-    <ol class="make">
-      <li><b>Test on a breadboard</b><span>ESP32, motor and driver without soldering.</span></li>
-      <li><b>Build at a MakerSpace</b><span>Solder with tools and people who can help.</span></li>
-      <li><b>3D-print the case</b><span>The <a href="https://github.com/Aisha-Orozbekova/Sign-Bridge-AI/tree/main/hardware">wiring and case files</a> are on GitHub.</span></li>
-      <li><b>Try it with real users</b><span>Ask which signals they need and can tell apart.</span></li>
-    </ol>
-  </div>
-</section>
-
-<style>
-.cmp{margin-top:36px;display:grid;gap:10px}
-.row{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:10px;align-items:center}
-.row>*{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;min-height:56px;display:flex;align-items:center}
-.row.h>*{background:transparent;border:0;font-weight:500;color:var(--mute);min-height:0;padding-bottom:0}
-.row .us{background:var(--navy);color:#fff;border-color:var(--navy)}
-.row.h .us{background:transparent;color:var(--tealD)}
-.yes{color:var(--tealD);font-weight:500}.row .us .yes,.row .us{color:#fff}.row .us .yes{color:#3fd1bf}.no{color:var(--mute)}
-@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,.9fr));gap:6px}.row>*{padding:8px;font-size:12px;hyphens:auto;overflow-wrap:anywhere}}
-</style>
-<section id="compare">
-  <div class="wrap">
-    <div class="head"><div><p class="kick">Why SignBridge</p><h2>Others exist. None is built for Kyrgyzstan.</h2></div><p class="lead">Big players focus on American or Russian users. Local apps teach signs but don't translate.</p></div>
-    <div class="cmp" id="cmp"></div>
-  </div>
-</section>
-
-<style>
-#plan{background:var(--card);border-block:1px solid var(--line)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:36px}
-.two>div{border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--bg)}
-.two h3{font-size:24px;margin-bottom:14px}
-.two ul{margin:0;padding-left:20px;color:var(--mute)}
-.two li{margin:8px 0}
-.two .now{background:var(--navy);color:#fff;border-color:var(--navy)}
-.two .now h3{color:var(--teal)}
-.two .now ul{color:#b9c7e6}
-.weeks{display:grid;gap:14px;margin-top:32px}
-.wk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;font-size:14px;color:var(--mute)}
-.wk .task{color:var(--ink);font-weight:500;font-size:15px;margin-bottom:6px}
-.wk .track{height:10px;border-radius:5px;background:light-dark(#e1e8f4,#1c2a52);position:relative}
-.wk .track i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--teal)}
-</style>
-<section id="plan">
-  <div class="wrap">
-    <div class="head"><div><p class="kick">Plan</p><h2>Prototype today, product tomorrow</h2></div><p class="lead">We promise only what we can show. The web app comes first, the bracelet is an extra module.</p></div>
-    <div class="two">
-      <div class="now"><h3>MVP for the hackathon</h3><ul><li>Web app that opens with a link or QR code</li><li>15–20 basic signs, one and two hands</li><li>Speech → subtitles, text → voice</li><li>Quick phrases for emergencies</li><li>Sentences from several signs, checked before speaking</li><li>Bracelet prototype on ESP32 at a MakerSpace, if time allows</li></ul></div>
-      <div><h3>Concept</h3><ul><li>Hundreds of signs, recorded with the deaf community</li><li>Kyrgyz and Russian voice and subtitles</li><li>Android app (installable web app now, Play Store later)</li><li>Finished bracelet in a comfortable case</li><li>Partners: clinics, schools, public services</li></ul></div>
-    </div>
-    <div class="weeks" id="weeks"></div>
-  </div>
-</section>
-
-<style>
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:36px}
-.mem{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;text-align:center}
-.av{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 28px "Inter Tight"}
-.mem b{display:block;font:600 19px/1.2 "Inter Tight"}
-.mem b small{display:block;font:400 16px Inter;color:var(--mute);margin-top:4px}
-footer{background:var(--navy);color:#8fa2cc;padding:32px 0;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-footer b{color:#fff;font-family:"Inter Tight"}
-</style>
 <section id="team">
-  <div class="wrap">
-    <div class="head"><div><p class="kick">Team</p><h2>Hussers Team</h2></div><p class="lead">Five students from Bishkek, building SignBridge AI in the STEM Youth Innovation Project.</p></div>
-    <div class="team" id="teamGrid"></div>
-  </div>
+  <div class="w" style="padding-top:88px;padding-bottom:40px"><div class="two"><h2>Hussers Team</h2><p>Five students from Bishkek, building SignBridge in the STEM Youth Innovation Project with our mentor Bekzod.</p></div></div>
+  <div class="team" id="teamGrid"></div>
 </section>
-<footer><div class="wrap"><span><b>SignBridge AI</b> · Hussers Team · Bishkek, 2026–2027</span><span>STEM Youth Innovation Project</span></div></footer>
+<footer><div class="w"><a class="logo" href="#top" style="margin:0"><svg aria-hidden="true"><use href="../assets/art.svg#i-mark"/></svg>SignBridge</a><span>The pattern on this page comes from shyrdak, Kyrgyz felt carpets where one shape is cut in two colours.</span><a href="https://github.com/Aisha-Orozbekova/Sign-Bridge-AI">Code on GitHub</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id), ART = "../assets/art.svg#";
+const W = "#F2F3FA", I = "#221E66", M = "#C61F43", Y = "#F7B32B", K = "#2FB4B2";
 
-// Team: surname first.
-const TEAM = [["Orozbekova","Aisha"],["Al Havari","Abdullah"],["Sharshenbekova","Aitumar"],["Imran",""],["Ishkan",""]];
-const AV = ["#1565c0","#0b7d70","#7c3aed","#ff6b4a","#0b1430"];
-document.getElementById("teamGrid").innerHTML = TEAM.map(([s, n], i) =>
-  `<div class="mem"><div class="av" style="background:${AV[i]}">${esc((s[0] + (n[0] || s[1] || "")).toUpperCase())}</div><b>${esc(s)}${n ? `<small>${esc(n)}</small>` : ""}</b></div>`).join("");
+// Hero: tap signs, get a sentence.
+{
+  const SAY = { HELLO:"Hello!", HELP_ME:"Please help me.", THANKS:"Thank you!", MEET:"Let's meet.", YES:"Yes.", WAIT:"Please wait." };
+  let row = ["HELLO", "HELP_ME"];
+  const draw = () => {
+    $("words").innerHTML = row.map(k => { const t = $("quilt").querySelector(`[data-s="${k}"]`); return `<i style="${t.getAttribute("style")}">${t.textContent}</i>`; }).join("") || "Tap a hand to start.";
+    $("sent").textContent = row.filter((k, i) => k !== row[i - 1]).map(k => SAY[k]).join(" ");
+    $("sayBtn").disabled = !row.length;
+  };
+  $("quilt").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (row.length > 4) row = []; row.push(b.dataset.s); draw(); };
+  $("clrBtn").onclick = () => { row = []; draw(); };
+  $("sayBtn").onclick = () => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance($("sent").textContent); u.lang = "en-US"; speechSynthesis.speak(u); };
+  draw();
+}
 
-const CMP = [["","Mira (Sber)","Google SL2T","SignBridge"],
-  ["Language","Russian sign language","American sign language","Signs used in Kyrgyzstan"],
-  ["Kyrgyz voice and subtitles","no","no","Planned"],
-  ["Works in any browser","no","no","yes"],
-  ["Bracelet for deafblind people","no","no","Planned"]];
-document.getElementById("cmp").innerHTML = CMP.map((r, i) =>
-  `<div class="row${i ? "" : " h"}">${r.map((c, j) => `<div class="${j === 3 ? "us" : ""}">${c === "yes" ? '<span class="yes">✓ Yes</span>' : c === "no" ? '<span class="no">—</span>' : esc(c)}</div>`).join("")}</div>`).join("");
+// Team: surname first. Everyone gets their own hand.
+const TEAM = [["Orozbekova","Aisha","h-palm",M,Y],["Al Havari","Abdullah","h-two",W,I],["Sharshenbekova","Aitumar","h-ily",I,K],["Imran","","h-up",Y,M],["Ishkan","","h-point",M,W]];
+$("teamGrid").innerHTML = TEAM.map(([s, n, h, a, b]) => `<div style="--a:${a};--b:${b};--t:${b === I || b === M ? W : I}"><b>${s}</b><span>${n}</span><svg aria-hidden="true"><use href="${ART + h}"/></svg></div>`).join("");
 
-const WEEKS = [["Weeks 1–2",0,28,"Choose signs, record dataset"],["Weeks 2–3",14,28,"First 5 signs"],["Weeks 3–4",28,28,"All signs + speech"],["Week 5",57,15,"Sentence builder, user tests"],["Week 6",71,15,"Design polish, bracelet at MakerSpace"],["Week 7",86,14,"Pitch"]];
-document.getElementById("weeks").innerHTML = WEEKS.map(w =>
-  `<div class="wk"><span>${w[0]}</span><div><div class="task">${w[3]}</div><div class="track"><i style="left:${w[1]}%;width:${w[2]}%"></i></div></div></div>`).join("");
+const WEEKS = [["Weeks 1–2",0,28,"Choose signs, record videos"],["Weeks 2–3",14,28,"First 5 signs"],["Weeks 3–4",28,28,"All signs and speech"],["Week 5",57,15,"Sentences, user tests"],["Week 6",71,15,"Design, bracelet at MakerSpace"],["Week 7",86,14,"Pitch"]];
+$("weeks").innerHTML = WEEKS.map(w => `<div class="wk"><span>${w[0]}</span><div><i style="left:${w[1]}%;width:${w[2]}%"></i><em style="${w[1] < 50 ? `left:${w[1] + w[2]}%` : `right:${100 - w[1]}%`}">${w[3]}</em></div></div>`).join("");
 
 // Bracelet demo: situations, phone screen and vibration pattern.
 const S = {
-  sos:   { i:"🆘", n:"SOS", d:"Ask close people for help", c:"#ff6b4a", t:"SOS", sub:"Message sent", p:[140,140,140,380,380,380,140,140,140], name:"SOS in Morse code",
+  sos:   { i:"i-sos", n:"SOS", d:"Ask close people for help", c:M, k:W, t:"SOS", sub:"Message sent", p:[140,140,140,380,380,380,140,140,140], name:"SOS in Morse code",
            h:"Message sent to Mom", x:"“I need help, I can't hear.” Your location is attached.", f:["Hold the bracelet button","Phone sends message and location","Bracelet buzzes: message sent"] },
-  alarm: { i:"🚨", n:"Alarm nearby", d:"Fire alarm, siren, car horn", c:"#ffc23d", t:"DANGER", sub:"3 short pulses", p:[160,160,160], name:"3 short pulses",
+  alarm: { i:"i-alarm", n:"Alarm nearby", d:"Fire alarm, siren, car horn", c:Y, k:I, t:"DANGER", sub:"3 short pulses", p:[160,160,160], name:"3 short pulses",
            h:"Loud alarm detected", x:"The sound is close to you. Look around and move to a safe place.", f:["Phone microphone hears the alarm","AI recognizes the sound","Bracelet buzzes three times"] },
-  call:  { i:"👋", n:"Someone calls you", d:"Your name or a doorbell", c:"#3fd1bf", t:"CALL", sub:"Someone calls you", p:[900], name:"1 long pulse",
+  call:  { i:"i-wave", n:"Someone calls you", d:"Your name or a doorbell", c:K, k:I, t:"CALL", sub:"Someone calls you", p:[900], name:"1 long pulse",
            h:"Someone said “Aisha”", x:"A person near you is calling your name.", f:["Phone hears your name","AI matches it","Bracelet gives one long buzz"] },
-  msg:   { i:"💬", n:"Family signal", d:"“Come home”, “Call me”", c:"#8fb4ff", t:"MESSAGE", sub:"2 long pulses", p:[450,450], name:"2 long pulses",
+  msg:   { i:"i-family", n:"Family signal", d:"“Come home”, “Call me”", c:"#8E9BF0", k:I, t:"MESSAGE", sub:"2 long pulses", p:[450,450], name:"2 long pulses",
            h:"Dad: Come home", x:"Relatives choose a ready signal, so there is no long text to read.", f:["Dad taps “Come home”","Your phone receives it","Bracelet buzzes twice"] },
-  med:   { i:"💊", n:"Reminder", d:"Medicine, lessons, alarms", c:"#c59bff", t:"REMIND", sub:"Medicine time", p:[600,160,160], name:"1 long, 2 short",
+  med:   { i:"i-pill", n:"Reminder", d:"Medicine, lessons, alarms", c:"#F5A3B5", k:I, t:"REMIND", sub:"Medicine time", p:[600,160,160], name:"1 long, 2 short",
            h:"Time for medicine", x:"Every day at 12:40. Tap the bracelet when you have taken it.", f:["You set the time once","Phone keeps the schedule","Bracelet reminds you"] }
 };
 {
-  const g = id => document.getElementById(id), keys = Object.keys(S), lab = g("lab"), GAP = 170;
-  g("sc").innerHTML = keys.map(k => `<button data-k="${k}" aria-pressed="false" style="--k:${S[k].c}"><span class="ico" aria-hidden="true">${S[k].i}</span><span><b>${S[k].n}</b><small>${S[k].d}</small></span></button>`).join("");
+  const g = $, keys = Object.keys(S), lab = g("lab"), GAP = 170;
+  g("sc").innerHTML = keys.map(k => `<button data-k="${k}" aria-pressed="false" style="--c:${S[k].c};--k:${S[k].k}"><svg aria-hidden="true"><use href="${ART + S[k].i}"/></svg><span><b>${S[k].n}</b><small>${S[k].d}</small></span></button>`).join("");
   let timers = [], cur = 0, auto = !matchMedia("(prefers-reduced-motion: reduce)").matches, seen = false, next = 0;
   const play = (k, byUser) => {
     const s = S[k]; cur = keys.indexOf(k); timers.forEach(clearTimeout); timers = [];
-    lab.style.setProperty("--c", s.c);
+    lab.style.setProperty("--c", s.c); lab.style.setProperty("--k", s.k);
     g("sc").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
-    g("patName").textContent = s.name; g("phIco").textContent = s.i; g("phT").textContent = s.h; g("phP").textContent = s.x;
-    g("phF").innerHTML = s.f.map((t, i) => `<li><span>${i + 1}</span>${t}</li>`).join("");
+    g("patName").textContent = s.name; g("phIco").setAttribute("href", ART + s.i); g("phT").textContent = s.h; g("phP").textContent = s.x;
+    g("phF").innerHTML = s.f.map((t, i) => `<li>${t}</li>`).join("");
     g("bars").innerHTML = s.p.map(ms => `<i style="flex:${ms} 1 0"></i>`).join("");
     let t = 0; [...g("bars").children].forEach((b, i) => { timers.push(setTimeout(() => b.classList.add("on"), t), setTimeout(() => b.classList.remove("on"), t + s.p[i])); t += s.p[i] + GAP; });
     if (byUser && navigator.vibrate) navigator.vibrate(s.p.flatMap(ms => [ms, GAP]));
@@ -453,7 +375,7 @@ else {
   key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6;
   Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 });
   scene.add(key);
-  const rim = new T.DirectionalLight(0x3fd1bf, 0.9); rim.position.set(-5, 2, -4); scene.add(rim);
+  const rim = new T.DirectionalLight(0xffffff, 0.6); rim.position.set(-5, 2, -4); scene.add(rim);
   const fill = new T.PointLight(0xff9a80, 0.35, 20); fill.position.set(-3, -1, 4); scene.add(fill);
 
   const floor = new T.Mesh(new T.PlaneGeometry(20, 20), new T.ShadowMaterial({ opacity: 0.28 }));
@@ -467,15 +389,27 @@ else {
   const arc = (cx, cy, a0, a1) => { for (let i = 0; i <= 6; i++) { const a = a0 + (a1 - a0) * i / 6; prof.push(new T.Vector2(cx + c * Math.cos(a), cy + c * Math.sin(a))); } };
   arc(R0 + c, -HW + c, Math.PI, Math.PI * 1.5); arc(R1 - c, -HW + c, Math.PI * 1.5, Math.PI * 2);
   arc(R1 - c, HW - c, 0, Math.PI / 2); arc(R0 + c, HW - c, Math.PI / 2, Math.PI); prof.push(prof[0].clone());
-  const bandMat = new T.MeshPhysicalMaterial({ color: 0x0f2a5e, roughness: 0.7, clearcoat: 0.2, clearcoatRoughness: 0.6 });
+  const bandMat = new T.MeshPhysicalMaterial({ color: 0xe9ebf5, roughness: 0.85 });
   const band = new T.Mesh(new T.LatheGeometry(prof, 180), bandMat);
   band.rotation.x = Math.PI / 2; root.add(band);
   // Teal stitch lines on both edges of the band.
   [-HW + 0.07, HW - 0.07].forEach(z => {
-    const s = new T.Mesh(new T.TorusGeometry(R1 + 0.002, 0.012, 6, 180), new T.MeshStandardMaterial({ color: 0x3fd1bf, emissive: 0x0b4f47, roughness: 0.5 }));
+    const s = new T.Mesh(new T.TorusGeometry(R1 + 0.002, 0.016, 6, 180), new T.MeshStandardMaterial({ color: 0x221e66, roughness: 0.6 }));
     s.position.z = z; root.add(s);
   });
   // Metal clasp at the bottom.
+  // Shyrdak horn pattern printed around the band.
+  const pc = document.createElement("canvas"); pc.width = 256; pc.height = 256;
+  const px = pc.getContext("2d");
+  px.fillStyle = "#E9EBF5"; px.fillRect(0, 0, 256, 256);
+  px.strokeStyle = "#C61F43"; px.lineWidth = 21; px.lineCap = "round";
+  const hornPair = (x, y, d) => { for (const m of [-1, 1]) { px.beginPath(); px.moveTo(x, y + 82 * d); px.lineTo(x, y); px.bezierCurveTo(x, y - 62 * d, x + 72 * m, y - 62 * d, x + 72 * m, y); px.bezierCurveTo(x + 72 * m, y + 34 * d, x + 32 * m, y + 34 * d, x + 32 * m, y + 4 * d); px.stroke(); } };
+  hornPair(128, 86, 1);
+  px.fillStyle = "#221E66"; for (const x of [0, 256]) { px.beginPath(); px.moveTo(x, 92); px.lineTo(x + 30, 128); px.lineTo(x, 164); px.lineTo(x - 30, 128); px.fill(); }
+  px.fillStyle = "#C61F43"; px.fillRect(0, 196, 256, 16);
+  const pt = new T.CanvasTexture(pc); pt.encoding = T.sRGBEncoding; pt.wrapS = T.RepeatWrapping; pt.repeat.set(9, 1); pt.anisotropy = 8;
+  const print = new T.Mesh(new T.CylinderGeometry(R1 + 0.004, R1 + 0.004, (HW - 0.1) * 2, 180, 1, true), new T.MeshStandardMaterial({ map: pt, roughness: 0.9 }));
+  print.rotation.x = Math.PI / 2; root.add(print);
   const clasp = new T.Mesh(new T.BoxGeometry(0.42, 0.12, HW * 2 + 0.06), new T.MeshStandardMaterial({ color: 0xc9d1de, metalness: 0.9, roughness: 0.25 }));
   clasp.position.y = -R1 - 0.02; root.add(clasp);
 
@@ -500,17 +434,18 @@ else {
   const cx = cvs.getContext("2d");
   const screenTex = new T.CanvasTexture(cvs); screenTex.encoding = T.sRGBEncoding;
   function drawScreen(title, color, sub, level) {
-    cx.fillStyle = "#06101f"; cx.fillRect(0, 0, 512, 512);
+    cx.fillStyle = "#171347"; cx.fillRect(0, 0, 512, 512);
     cx.strokeStyle = color; cx.lineWidth = 14; cx.globalAlpha = 0.25;
     cx.beginPath(); cx.arc(256, 256, 210, 0, Math.PI * 2); cx.stroke();
     cx.globalAlpha = 1; cx.beginPath(); cx.arc(256, 256, 210, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * level); cx.stroke();
-    cx.fillStyle = color; cx.font = "700 64px Inter Tight, sans-serif"; cx.textAlign = "center"; cx.fillText(title, 256, 262);
-    cx.fillStyle = "#b9c7e6"; cx.font = "500 34px Inter, sans-serif"; cx.fillText(sub, 256, 320);
+    cx.fillStyle = color; cx.font = "700 54px Unbounded, sans-serif"; cx.textAlign = "center"; cx.fillText(title, 256, 262);
+    cx.fillStyle = "#b9c7e6"; cx.font = "600 34px Onest, sans-serif"; cx.fillText(sub, 256, 320);
     cx.strokeStyle = color; cx.lineWidth = 8; cx.lineCap = "round"; cx.lineJoin = "round";
     cx.beginPath(); cx.moveTo(176, 170); cx.lineTo(206, 170); cx.lineTo(222, 136); cx.lineTo(252, 204); cx.lineTo(268, 170); cx.lineTo(336, 170); cx.stroke();
     screenTex.needsUpdate = true;
   }
-  drawScreen("12:40", "#3fd1bf", "SignBridge", 1);
+  drawScreen("12:40", "#F7B32B", "SignBridge", 1);
+  document.fonts?.load("700 54px Unbounded").then(() => { lastScreen = ""; });
   const screen = new T.Mesh(rounded(1.06, 0.84, 0.01, 0.2, 0.01), [new T.MeshBasicMaterial({ map: screenTex }), new T.MeshStandardMaterial({ color: 0x06101f })]);
   // Map the texture on the top face only: ExtrudeGeometry group 0 = caps, group 1 = sides.
   const uv = screen.geometry.attributes.uv, pos = screen.geometry.attributes.position;
@@ -559,7 +494,7 @@ else {
     active = e.detail; let t = performance.now(); pulses = [];
     active.p.forEach(ms => { pulses.push([t, t + ms]); t += ms + 170; });
     sigEnd = t + 1600;
-    waves.forEach(w => w.material.color.set(active.c));
+    waves.forEach(w => w.material.color.set(active.k));
   });
 
   let explode = 0, target = 0, spin = !reduce, rotY = -0.55, rotX = 0.22, drag = null;
@@ -586,7 +521,8 @@ else {
   function frame(now) {
     if (spin && !drag) rotY += 0.0035;
     root.rotation.set(rotX, rotY, 0);
-    root.position.y = reduce ? 0 : Math.sin(now / 1400) * 0.05;
+    root.position.y = (reduce ? 0 : Math.sin(now / 1400) * 0.05) - explode * 0.75;
+    cam.position.z = (stage.clientWidth / stage.clientHeight < 1 ? 11.5 : 9) + explode * 2.4;
     explode = lerp(explode, target, 0.07);
     parts.forEach(p => p.o.position.set(lerp(p.home[0], p.out[0], explode), lerp(p.home[1], p.out[1], explode), lerp(p.home[2], p.out[2], explode)));
 
@@ -601,7 +537,7 @@ else {
     const key2 = on ? active.t + (buzzing ? 1 : 0) : "idle";
     if (key2 !== lastScreen) {
       lastScreen = key2;
-      if (on) drawScreen(active.t, active.c, active.sub, buzzing ? 1 : 0.35); else drawScreen("12:40", "#3fd1bf", "SignBridge", 1);
+      if (on) drawScreen(active.t, active.c === M ? "#FF6D8A" : active.c, active.sub, buzzing ? 1 : 0.35); else drawScreen("12:40", "#F7B32B", "SignBridge", 1);
     }
 
     parts.forEach((p, i) => {

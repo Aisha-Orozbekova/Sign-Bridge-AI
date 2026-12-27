@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SignBridge AI — translator</title>
+<meta name="description" content="SignBridge AI: signs become sentences and voice, speech becomes subtitles. Works in the browser.">
+<meta name="theme-color" content="#0f2a5e">
+<link rel="x-manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#eef3fb,#0a1124);
+  --card:light-dark(#ffffff,#131c35);
+  --card2:light-dark(#f4f8fe,#0f1830);
+  --ink:light-dark(#0f1b3d,#eef3ff);
+  --mute:light-dark(#5a6784,#9fb0d0);
+  --line:light-dark(#dbe4f3,#24304e);
+  --navy:#0f2a5e; --teal:#0fb5a2; --tealD:light-dark(#0a7d71,#5fe0cf);
+  --violet:#7c5cff; --coral:#ff5a5f; --sun:#ffc23d;
+  --r:22px;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,-apple-system,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* app bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--navy);color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.2px;color:#fff;text-decoration:none}
+.logo img{width:34px;height:34px;border-radius:10px}
+.bar .sp{flex:1}
+.bar select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 10px}
+.bar select option{color:#0f1b3d}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:0;font-weight:700;background:var(--teal);color:#032b26}
+.pill.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+#installBtn{display:none}
+
+main{max-width:1180px;margin:0 auto;padding:16px}
+.view{display:none}
+.view.on{display:block}
+@media(min-width:980px){
+  main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+  .view.on{grid-column:1}
+  #convo{grid-column:2;grid-row:1 / span 4;position:sticky;top:76px}
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 10px 30px -22px rgba(15,42,94,.55)}
+.card + .card{margin-top:14px}
+h2{margin:0 0 4px;font-size:22px;letter-spacing:-.3px}
+.lead{margin:0 0 12px;color:var(--mute);font-size:15px}
+
+/* camera */
+.cam{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#1b3a7a,#081128);aspect-ratio:4/3}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camEmpty{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;color:#dfe8ff;padding:20px}
+.camEmpty .big{font-size:56px;line-height:1}
+.camEmpty p{margin:0;max-width:300px;color:#b8c7ea}
+.chip-live{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;background:rgba(8,17,40,.78);color:#fff;padding:7px 12px;border-radius:999px;font-weight:600;font-size:14px;backdrop-filter:blur(6px)}
+.dot{width:9px;height:9px;border-radius:50%;background:#8090b0}
+.live .dot{background:#22e08a;box-shadow:0 0 0 4px rgba(34,224,138,.25)}
+.hold{position:absolute;left:12px;right:12px;bottom:12px;height:8px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}
+.hold i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sun))}
+.pauseRing{position:absolute;right:12px;top:12px;background:rgba(8,17,40,.78);color:#fff;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;display:none}
+.camRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.btn{white-space:nowrap;min-height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--navy);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn.teal{background:var(--teal);color:#032b26}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.coral{background:var(--coral);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.status{font-size:14px;color:var(--mute)}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;margin:14px 0 6px}
+.step{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:center;font-size:13px;color:var(--mute);font-weight:600}
+.step b{display:block;color:var(--ink);font-size:14px}
+.step.on{border-color:var(--teal);color:var(--tealD);background:light-dark(#e6fbf8,#0d2a2a)}
+.arrow{color:var(--mute);font-weight:800}
+
+/* glosses */
+.label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+.labelRow{display:flex;align-items:flex-end;gap:6px}.labelRow .sp{flex:1}
+.mini{min-height:34px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13px;margin-bottom:6px}
+.sentCard .row .btn:first-child{flex:1;justify-content:center}
+.glosses{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;padding:8px;border-radius:16px;background:var(--card2);border:1.5px dashed var(--line)}
+.g{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em;animation:pop .25s ease}
+.g.tap{background:var(--violet)}
+.g small{opacity:.7;font-weight:500}
+.placeholder{color:var(--mute);font-size:15px;align-self:center;padding:0 4px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+
+.sentCard{margin-top:12px;border-radius:18px;padding:14px;background:linear-gradient(135deg,light-dark(#e8fbf8,#0c2a2b),light-dark(#efeaff,#1c1840));border:1.5px solid light-dark(#bfeee7,#1f4d4b)}
+.sentCard .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tealD)}
+.sentence{font-size:28px;line-height:1.25;font-weight:800;letter-spacing:-.4px;margin:8px 0 12px;min-height:36px;outline:none;border-radius:10px}
+.sentence:empty::before{content:attr(data-ph);color:var(--mute);font-weight:600;font-size:18px}
+.sentence[contenteditable="true"]{background:var(--card);padding:6px 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+
+.pad{display:flex;flex-wrap:wrap;gap:8px}
+.word{min-height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.word:hover{border-color:var(--violet)}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px;font-size:14px;color:var(--mute)}
+.legend b{color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+
+/* listen */
+.subs{min-height:180px;font-size:30px;line-height:1.3;font-weight:700;padding:16px;border-radius:18px;background:var(--card2);margin:10px 0}
+.subs.idle{color:var(--mute);font-size:20px;font-weight:600}
+.micBig{width:100%;min-height:64px;font-size:19px;justify-content:center}
+.rec{background:var(--coral)!important;color:#fff!important}
+textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:16px;background:var(--card2);color:var(--ink);padding:14px;font-size:20px;resize:vertical}
+
+/* help */
+.sosBtn{width:100%;min-height:120px;border:0;border-radius:24px;background:var(--coral);color:#fff;font-size:26px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 14px 30px -14px rgba(255,90,95,.9)}
+.sosBtn small{font-size:15px;font-weight:600;opacity:.9}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.qb{min-height:76px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:16px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.qb span{font-size:24px}
+
+/* show screen */
+.show{position:fixed;inset:0;z-index:50;background:var(--navy);color:#fff;display:none;flex-direction:column;justify-content:center;padding:28px;text-align:center}
+.show.on{display:flex}
+.show p{font-size:clamp(34px,8vw,64px);line-height:1.15;font-weight:800;margin:0 0 26px}
+.show .btn{align-self:center;background:#fff;color:var(--navy)}
+
+/* conversation */
+#convo h2{display:flex;align-items:center;gap:8px}
+.feed{display:flex;flex-direction:column;gap:10px;max-height:62vh;overflow:auto;padding:4px 2px}
+.msg{max-width:88%;padding:10px 14px;border-radius:18px;font-size:17px;line-height:1.35}
+.msg .who{display:block;font-size:12px;font-weight:700;opacity:.75;margin-bottom:2px}
+.msg.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:6px}
+.msg.them{align-self:flex-start;background:light-dark(#e3f7f4,#0f2c2d);color:var(--ink);border-bottom-left-radius:6px}
+.empty{color:var(--mute);font-size:15px;padding:18px;text-align:center;border:1.5px dashed var(--line);border-radius:16px}
+
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{border:0;background:transparent;color:var(--mute);font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px}
+nav.tabs button .ic{font-size:22px;line-height:1}
+nav.tabs button[aria-selected="true"]{color:var(--tealD);background:light-dark(#e6fbf8,#0d2a2a)}
+nav.tabs button.sos[aria-selected="true"]{color:var(--coral);background:light-dark(#ffecec,#3a1720)}
+@media(min-width:980px){
+  nav.tabs{position:sticky;top:64px;bottom:auto;max-width:1180px;margin:12px auto 0;border:1px solid var(--line);border-radius:18px;grid-template-columns:repeat(4,minmax(0,160px));justify-content:start;gap:6px;padding:6px}
+  nav.tabs button{flex-direction:row;justify-content:center;font-size:15px;gap:8px;padding:10px 0}
+  body{padding-bottom:30px}
+}
+@media(max-width:420px){.sentence{font-size:24px}.pipe .step{font-size:11px;padding:6px}.step b{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="site/" title="About the project"><img src="../icons/icon.svg" alt="">SignBridge</a>
+  <span class="sp"></span>
+  <button class="pill" id="installBtn">⬇ Install</button>
+  <select id="lang" aria-label="Voice and sentence language">
+    <option value="en">EN</option>
+    <option value="ru">RU</option>
+  </select>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Modes">
+  <button role="tab" aria-selected="true" data-v="signs"><span class="ic" aria-hidden="true">🤟</span>Signs</button>
+  <button role="tab" aria-selected="false" data-v="listen"><span class="ic" aria-hidden="true">👂</span>Listen</button>
+  <button role="tab" aria-selected="false" data-v="type"><span class="ic" aria-hidden="true">⌨️</span>Type</button>
+  <button role="tab" aria-selected="false" data-v="help" class="sos"><span class="ic" aria-hidden="true">🆘</span>Help</button>
+</nav>
+
+<main>
+  <!-- SIGNS -->
+  <section class="view on" id="v-signs" aria-labelledby="h-signs">
+    <div class="card">
+      <h2 id="h-signs">Sign, then pause</h2>
+      <p class="lead">Show signs one by one. Lower your hands for a moment, and SignBridge turns them into a full sentence.</p>
+      <div class="cam" id="cam">
+        <video id="video" playsinline muted></video>
+        <canvas id="canvas"></canvas>
+        <div class="camEmpty" id="camEmpty">
+          <div class="big" aria-hidden="true">🤟</div>
+          <p>Your camera stays on this device. Nothing is recorded or sent.</p>
+        </div>
+        <div class="chip-live" id="badge"><span class="dot"></span><span id="badgeText">Camera off</span></div>
+        <div class="pauseRing" id="pauseRing">Building sentence…</div>
+        <div class="hold"><i id="meter"></i></div>
+      </div>
+      <div class="camRow">
+        <button class="btn teal" id="camBtn">📷 Start camera</button>
+        <span class="status" id="status">The AI model loads when you start.</span>
+      </div>
+
+      <div class="pipe" aria-label="How a sentence is made">
+        <div class="step" id="st1"><b>1 · Signs</b>camera</div><span class="arrow" aria-hidden="true">→</span>
+        <div class="step" id="st2"><b>2 · Words</b>sign words</div><span class="arrow" aria-hidden="true">→</span>
+        <div class="step" id="st3"><b>3 · Sentence</b>grammar AI</div>
+      </div>
+
+      <div class="labelRow"><div class="label">Sign words</div><span class="sp"></span><button class="mini" id="undoBtn">↩ Undo</button><button class="mini" id="clearBtn">✕ Clear</button></div>
+      <div class="glosses" id="glosses" aria-live="polite"><span class="placeholder">Signs you show appear here</span></div>
+
+      <div class="sentCard">
+        <span class="tag">✨ Sentence</span>
+        <div class="sentence" id="sentence" data-ph="Your sentence will appear here" aria-live="polite"></div>
+        <div class="row">
+          <button class="btn" id="speakBtn" disabled>🔊 Speak</button>
+          <button class="btn ghost" id="showBtn" disabled>🖥 Show</button>
+          <button class="btn ghost" id="editBtn" disabled>✏️ Edit</button>
+        </div>
+      </div>
+
+      <div class="label">Word pad · words we haven't trained yet</div>
+      <div class="pad" id="pad"></div>
+
+      <details>
+        <summary>Which signs does the demo know?</summary>
+        <div class="legend" id="legend"></div>
+        <p class="note">The demo uses MediaPipe's built-in hand shapes as sample signs. Our own model, trained on videos of real Russian and Kyrgyz signs, will replace them. Hold a sign for about one second to add it. Two-hand signs: bring the hands together.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- LISTEN -->
+  <section class="view" id="v-listen" aria-labelledby="h-listen">
+    <div class="card">
+      <h2 id="h-listen">Live subtitles</h2>
+      <p class="lead">The hearing person speaks. Their words appear here in large text.</p>
+      <select id="micLang" aria-label="Speech language" class="btn ghost" style="width:100%">
+        <option value="ru-RU">Русский</option>
+        <option value="en-US">English</option>
+        <option value="ky-KG">Кыргызча (beta)</option>
+      </select>
+      <div class="subs idle" id="subs" aria-live="polite">Press the button and let the other person talk.</div>
+      <button class="btn teal micBig" id="micBtn">🎤 Start listening</button>
+      <p class="note">Speech recognition is done by your browser. Kyrgyz works less well than Russian for now.</p>
+    </div>
+  </section>
+
+  <!-- TYPE -->
+  <section class="view" id="v-type" aria-labelledby="h-type">
+    <div class="card">
+      <h2 id="h-type">Type to speak</h2>
+      <p class="lead">Write anything, and the phone says it out loud.</p>
+      <textarea id="typed" placeholder="Type what you want to say…"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn teal" id="typedBtn">🔊 Say it</button>
+        <button class="btn ghost" id="typedShow">🖥 Show</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELP -->
+  <section class="view" id="v-help" aria-labelledby="h-help">
+    <div class="card">
+      <h2 id="h-help">Help, fast</h2>
+      <p class="lead">One tap says it out loud and shows it in big letters.</p>
+      <button class="sosBtn" id="sosBtn">🆘 I need help<small>I can't hear. Please help me.</small></button>
+      <div class="quick" id="quick"></div>
+      <p class="note">In an emergency, don't rely on the app alone: ask someone nearby to call emergency services.</p>
+    </div>
+  </section>
+
+  <!-- CONVERSATION -->
+  <aside class="card" id="convo" aria-labelledby="h-convo">
+    <h2 id="h-convo">💬 Conversation</h2>
+    <p class="lead">Everything said on both sides, in one place.</p>
+    <div class="feed" id="feed"><div class="empty">Spoken sentences and subtitles appear here.</div></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="feedClear">Clear conversation</button></div>
+  </aside>
+</main>
+
+<div class="show" id="show" role="dialog" aria-modal="true" aria-label="Message shown in large text">
+  <p id="showText"></p>
+  <button class="btn" id="showClose">Close</button>
+</div>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+
+/* ---------- vocabulary ---------- */
+// Signs the demo recognizes (MediaPipe hand shapes stand in for real signs).
+const SIGNS = {
+  Open_Palm:   { id:"HELLO",  hint:"open palm ✋" },
+  Thumb_Up:    { id:"YES",    hint:"thumb up 👍" },
+  Thumb_Down:  { id:"NO",     hint:"thumb down 👎" },
+  Closed_Fist: { id:"HELP",   hint:"fist ✊" },
+  Victory:     { id:"THANKS", hint:"two fingers ✌️" },
+  Pointing_Up: { id:"WAIT",   hint:"index up ☝️" },
+  ILoveYou:    { id:"LOVE",   hint:"🤟" }
+};
+const COMBOS = [
+  { a:"Closed_Fist", b:"Open_Palm",   touch:true,  id:"HELP_ME",    hint:"fist on palm ✊+✋" },
+  { a:"Pointing_Up", b:"Pointing_Up", touch:true,  id:"MEET",       hint:"index fingers meet ☝️+☝️" },
+  { a:"Open_Palm",   b:"Open_Palm",   touch:false, id:"HELLO_ALL",  hint:"two palms ✋+✋" },
+  { a:"Thumb_Up",    b:"Thumb_Up",    touch:false, id:"GOOD",       hint:"two thumbs up 👍+👍" },
+  { a:"Thumb_Down",  b:"Thumb_Down",  touch:false, id:"BAD",        hint:"two thumbs down 👎+👎" },
+  { a:"Victory",     b:"Victory",     touch:false, id:"THANKS_MUCH",hint:"two ✌️+✌️" }
+];
+const TOUCH = 0.18;
+// Words on the pad, for signs the model doesn't know yet.
+const PAD = ["I","NEED","WHERE","CALL","PAIN","DOCTOR","PHARMACY","MEDICINE","WATER","TOILET","AMBULANCE","HOSPITAL","POLICE"];
+
+// Gloss labels shown on chips.
+const LABEL = {
+  en:{HELLO:"HELLO",YES:"YES",NO:"NO",HELP:"HELP",THANKS:"THANK YOU",WAIT:"WAIT",LOVE:"LOVE",HELP_ME:"HELP ME",MEET:"MEET",HELLO_ALL:"HELLO ALL",GOOD:"GOOD",BAD:"BAD",THANKS_MUCH:"THANKS A LOT",I:"I",NEED:"NEED",WHERE:"WHERE",CALL:"CALL",PAIN:"PAIN",DOCTOR:"DOCTOR",PHARMACY:"PHARMACY",MEDICINE:"MEDICINE",WATER:"WATER",TOILET:"TOILET",AMBULANCE:"AMBULANCE",HOSPITAL:"HOSPITAL",POLICE:"POLICE"},
+  ru:{HELLO:"ПРИВЕТ",YES:"ДА",NO:"НЕТ",HELP:"ПОМОЩЬ",THANKS:"СПАСИБО",WAIT:"ЖДАТЬ",LOVE:"ЛЮБИТЬ",HELP_ME:"ПОМОГИ МНЕ",MEET:"ВСТРЕЧА",HELLO_ALL:"ВСЕМ ПРИВЕТ",GOOD:"ХОРОШО",BAD:"ПЛОХО",THANKS_MUCH:"БОЛЬШОЕ СПАСИБО",I:"Я",NEED:"НУЖНО",WHERE:"ГДЕ",CALL:"ВЫЗВАТЬ",PAIN:"БОЛЬ",DOCTOR:"ВРАЧ",PHARMACY:"АПТЕКА",MEDICINE:"ЛЕКАРСТВО",WATER:"ВОДА",TOILET:"ТУАЛЕТ",AMBULANCE:"СКОРАЯ",HOSPITAL:"БОЛЬНИЦА",POLICE:"ПОЛИЦИЯ"}
+};
+// How each place/thing word fits into sentences.
+const NOUN = {
+  DOCTOR:   {en:{need:"I need a doctor.",dont:"I don't need a doctor.",where:"Where is the doctor?",call:"Please call a doctor.",alone:"A doctor, please."},
+             ru:{need:"Мне нужен врач.",dont:"Мне не нужен врач.",where:"Где врач?",call:"Пожалуйста, позовите врача.",alone:"Врача, пожалуйста."}},
+  PHARMACY: {en:{need:"I need a pharmacy.",dont:"I don't need a pharmacy.",where:"Where is the pharmacy?",call:"Please call the pharmacy.",alone:"The pharmacy, please."},
+             ru:{need:"Мне нужна аптека.",dont:"Мне не нужна аптека.",where:"Где аптека?",call:"Пожалуйста, позвоните в аптеку.",alone:"Аптека, пожалуйста."}},
+  MEDICINE: {en:{need:"I need medicine.",dont:"I don't need medicine.",where:"Where is the medicine?",call:"Please bring medicine.",alone:"Medicine, please."},
+             ru:{need:"Мне нужно лекарство.",dont:"Мне не нужно лекарство.",where:"Где лекарство?",call:"Пожалуйста, принесите лекарство.",alone:"Лекарство, пожалуйста."}},
+  WATER:    {en:{need:"I need water.",dont:"I don't need water.",where:"Where is the water?",call:"Please bring water.",alone:"Water, please."},
+             ru:{need:"Мне нужна вода.",dont:"Мне не нужна вода.",where:"Где вода?",call:"Пожалуйста, принесите воды.",alone:"Воды, пожалуйста."}},
+  TOILET:   {en:{need:"I need the toilet.",dont:"I don't need the toilet.",where:"Where is the toilet?",call:"Where is the toilet?",alone:"The toilet, please."},
+             ru:{need:"Мне нужно в туалет.",dont:"Мне не нужно в туалет.",where:"Где туалет?",call:"Где туалет?",alone:"Туалет, пожалуйста."}},
+  AMBULANCE:{en:{need:"I need an ambulance.",dont:"I don't need an ambulance.",where:"Where is the ambulance?",call:"Please call an ambulance.",alone:"An ambulance, please!"},
+             ru:{need:"Мне нужна скорая помощь.",dont:"Мне не нужна скорая помощь.",where:"Где скорая помощь?",call:"Пожалуйста, вызовите скорую помощь.",alone:"Скорую помощь, пожалуйста!"}},
+  HOSPITAL: {en:{need:"I need to go to the hospital.",dont:"I don't need the hospital.",where:"Where is the hospital?",call:"Please call the hospital.",alone:"The hospital, please."},
+             ru:{need:"Мне нужно в больницу.",dont:"Мне не нужно в больницу.",where:"Где больница?",call:"Пожалуйста, позвоните в больницу.",alone:"В больницу, пожалуйста."}},
+  POLICE:   {en:{need:"I need the police.",dont:"I don't need the police.",where:"Where is the police?",call:"Please call the police.",alone:"The police, please!"},
+             ru:{need:"Мне нужна полиция.",dont:"Мне не нужна полиция.",where:"Где полиция?",call:"Пожалуйста, вызовите полицию.",alone:"Полицию, пожалуйста!"}}
+};
+// Words that make a sentence on their own.
+const SOLO = {
+  HELLO:{en:"Hello!",ru:"Здравствуйте!"}, HELLO_ALL:{en:"Hello, everyone!",ru:"Всем здравствуйте!"},
+  YES:{en:"Yes.",ru:"Да."}, NO:{en:"No.",ru:"Нет."},
+  THANKS:{en:"Thank you!",ru:"Спасибо!"}, THANKS_MUCH:{en:"Thank you very much!",ru:"Большое спасибо!"},
+  WAIT:{en:"Please wait.",ru:"Подождите, пожалуйста."}, LOVE:{en:"I love you.",ru:"Я тебя люблю."},
+  MEET:{en:"Let's meet.",ru:"Давайте встретимся."}, GOOD:{en:"It's very good.",ru:"Очень хорошо."}, BAD:{en:"It's very bad.",ru:"Очень плохо."},
+  PAIN:{en:"I'm in pain.",ru:"Мне больно."}, WHERE:{en:"Where?",ru:"Где?"}, CALL:{en:"Please call someone.",ru:"Пожалуйста, позовите кого-нибудь."},
+  NEED:{en:"I need this.",ru:"Мне это нужно."}, HELP:{en:"Please help me.",ru:"Помогите мне, пожалуйста."}, HELP_ME:{en:"Please help me.",ru:"Помогите мне, пожалуйста."}
+};
+const HELPCALL = {en:n=>`Please help me! ${NOUN[n].en.call}`, ru:n=>`Помогите мне! ${NOUN[n].ru.call}`};
+
+/* ---------- sentence builder ----------
+   Sign languages put words in a different order and leave out small words.
+   These rules read the sign words in order and build a natural sentence. */
+function buildSentence(ids, l){
+  const out=[]; const isN = t => !!NOUN[t];
+  let i=0;
+  while(i<ids.length){
+    let t=ids[i], n1=ids[i+1], n2=ids[i+2];
+    if(t==="I"){ i++; continue; }                                        // "I" is implied
+    if(t==="NO" && n1==="NEED" && isN(n2)){ out.push(NOUN[n2][l].dont); i+=3; continue; }
+    if(t==="NEED" && isN(n1)){ out.push(NOUN[n1][l].need); i+=2; continue; }
+    if(isN(t) && n1==="NEED"){ out.push(NOUN[t][l].need); i+=2; continue; } // sign order: thing, then NEED
+    if(t==="WHERE" && isN(n1)){ out.push(NOUN[n1][l].where); i+=2; continue; }
+    if(isN(t) && n1==="WHERE"){ out.push(NOUN[t][l].where); i+=2; continue; } // question word at the end
+    if((t==="HELP"||t==="HELP_ME") && n1==="CALL" && isN(n2)){ out.push(HELPCALL[l](n2)); i+=3; continue; }
+    if((t==="HELP"||t==="HELP_ME") && isN(n1)){ out.push(HELPCALL[l](n1)); i+=2; continue; }
+    if(t==="CALL" && isN(n1)){ out.push(NOUN[n1][l].call); i+=2; continue; }
+    if(isN(t) && n1==="CALL"){ out.push(NOUN[t][l].call); i+=2; continue; }
+    if(t==="PAIN" && isN(n1) && n1==="DOCTOR"){ out.push(SOLO.PAIN[l]+" "+NOUN.DOCTOR[l].need); i+=2; continue; }
+    if(isN(t)){ out.push(NOUN[t][l].alone); i++; continue; }
+    if(t===n1 && SOLO[t]){ i++; continue; }                             // repeated sign = once
+    if(SOLO[t]){ out.push(SOLO[t][l]); i++; continue; }
+    i++;
+  }
+  // "Hello! Thank you!" style: drop exact duplicates in a row
+  return out.filter((s,k)=>s!==out[k-1]).join(" ");
+}
+
+/* ---------- state ---------- */
+const lang = () => $("lang").value;
+let glosses = [];           // [{id, src:'sign'|'pad'}]
+let built = "", builtFor = 0;
+const stepOn = n => ["st1","st2","st3"].forEach((s,k)=>$(s).classList.toggle("on",k<n));
+
+function renderGlosses(){
+  const L = LABEL[lang()];
+  $("glosses").innerHTML = glosses.length
+    ? glosses.map(g=>`<span class="g ${g.src==="pad"?"tap":""}">${L[g.id]||g.id}</span>`).join("")
+    : `<span class="placeholder">Signs you show appear here</span>`;
+  stepOn(glosses.length?2:(running?1:0));
+}
+function setSentence(s){
+  built=s; builtFor=glosses.length;
+  $("sentence").textContent=s;
+  ["speakBtn","showBtn","editBtn"].forEach(b=>$(b).disabled=!s);
+  if(s) stepOn(3);
+}
+function rebuild(){ setSentence(glosses.length?buildSentence(glosses.map(g=>g.id),lang()):""); }
+function addGloss(id,src){
+  glosses.push({id,src}); renderGlosses();
+  if(src==="pad") rebuild(); else { $("sentence").textContent=""; ["speakBtn","showBtn","editBtn"].forEach(b=>$(b).disabled=true); built=""; }
+}
+
+/* ---------- speech out ---------- */
+function speak(text,l){
+  if(!text || !("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang = (l || (/[а-яё]/i.test(text)?"ru":"en"))==="ru" ? "ru-RU" : "en-US";
+  speechSynthesis.speak(u);
+}
+function addMsg(text,who){
+  if(!text) return;
+  const f=$("feed"); f.querySelector(".empty")?.remove();
+  const d=document.createElement("div"); d.className="msg "+(who==="me"?"me":"them");
+  d.innerHTML=`<span class="who">${who==="me"?"🤟 Signer":"👂 Hearing person"}</span>`;
+  d.append(document.createTextNode(text)); f.append(d); f.scrollTop=f.scrollHeight;
+}
+function showBig(text){ if(!text) return; $("showText").textContent=text; $("show").classList.add("on"); $("showClose").focus(); }
+$("showClose").onclick=()=>$("show").classList.remove("on");
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("show").classList.remove("on"); });
+
+/* ---------- UI wiring ---------- */
+$("pad").innerHTML = PAD.map(w=>`<button class="word" data-w="${w}">${LABEL.en[w]}</button>`).join("");
+const relabelPad=()=>$("pad").querySelectorAll("button").forEach(b=>b.textContent=LABEL[lang()][b.dataset.w]);
+$("pad").onclick=e=>{ const b=e.target.closest("button"); if(b) addGloss(b.dataset.w,"pad"); };
+$("legend").innerHTML = Object.values(SIGNS).map(s=>`<span><b>${LABEL.en[s.id]}</b> — ${s.hint}</span>`).join("")
+  + COMBOS.map(c=>`<span><b>${LABEL.en[c.id]}</b> — ${c.hint}</span>`).join("");
+
+$("speakBtn").onclick=()=>{ const s=$("sentence").textContent.trim(); speak(s,lang()); addMsg(s,"me"); glosses=[]; renderGlosses(); setSentence(""); $("sentence").contentEditable="false"; };
+$("showBtn").onclick=()=>showBig($("sentence").textContent.trim());
+$("editBtn").onclick=()=>{ const s=$("sentence"); const on=s.contentEditable!=="true"; s.contentEditable=on?"true":"false"; $("editBtn").textContent=on?"✓ Done":"✏️ Edit"; if(on) s.focus(); };
+$("undoBtn").onclick=()=>{ glosses.pop(); renderGlosses(); rebuild(); };
+$("clearBtn").onclick=()=>{ glosses=[]; renderGlosses(); setSentence(""); };
+$("lang").onchange=()=>{ renderGlosses(); relabelPad(); if(built) rebuild(); renderQuick(); };
+$("feedClear").onclick=()=>{ $("feed").innerHTML='<div class="empty">Spoken sentences and subtitles appear here.</div>'; };
+
+// tabs
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));
+  window.scrollTo({top:0});
+});
+
+// type
+$("typedBtn").onclick=()=>{ const t=$("typed").value.trim(); speak(t); addMsg(t,"me"); };
+$("typedShow").onclick=()=>showBig($("typed").value.trim());
+
+// help
+const QUICK=[
+  {i:"🚑",en:"Please call an ambulance.",ru:"Пожалуйста, вызовите скорую помощь."},
+  {i:"✍️",en:"I can't hear. Please write to me.",ru:"Я не слышу. Напишите мне, пожалуйста."},
+  {i:"💊",en:"I need medicine.",ru:"Мне нужно лекарство."},
+  {i:"🩺",en:"I need a doctor.",ru:"Мне нужен врач."},
+  {i:"🐢",en:"Please speak slowly and face me.",ru:"Говорите медленно и смотрите на меня, пожалуйста."},
+  {i:"🙏",en:"Thank you!",ru:"Спасибо!"}
+];
+function renderQuick(){ $("quick").innerHTML=QUICK.map((q,k)=>`<button class="qb" data-k="${k}"><span aria-hidden="true">${q.i}</span>${q[lang()]}</button>`).join(""); }
+renderQuick();
+$("quick").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; const t=QUICK[b.dataset.k][lang()]; speak(t,lang()); addMsg(t,"me"); showBig(t); };
+$("sosBtn").onclick=()=>{ const t=lang()==="ru"?"Я не слышу. Мне нужна помощь. Помогите мне, пожалуйста.":"I can't hear. I need help. Please help me."; speak(t,lang()); addMsg(t,"me"); showBig(t); };
+
+/* ---------- camera + hand AI ---------- */
+const video=$("video"), canvas=$("canvas"), ctx=canvas.getContext("2d");
+let recognizer=null, drawing=null, running=false;
+let current=null, since=0, lastAdded=0, lastHand=0, lastBuild=0;
+const HOLD=900, COOLDOWN=1300, PAUSE=1500;
+
+async function loadModel(){
+  $("status").textContent="Loading the hand AI model…";
+  const v=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
+  const files=await v.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  recognizer=await v.GestureRecognizer.createFromOptions(files,{
+    baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task",delegate:"GPU"},
+    runningMode:"VIDEO", numHands:2
+  });
+  drawing={utils:new v.DrawingUtils(ctx),conn:v.GestureRecognizer.HAND_CONNECTIONS};
+}
+function setBadge(t,live){ $("badgeText").textContent=t; $("badge").classList.toggle("live",!!live); }
+$("camBtn").onclick=async()=>{
+  if(running){ video.srcObject?.getTracks().forEach(t=>t.stop()); running=false; $("camBtn").textContent="📷 Start camera"; setBadge("Camera off"); $("camEmpty").style.display=""; renderGlosses(); return; }
+  try{
+    $("camBtn").disabled=true;
+    if(!recognizer) await loadModel();
+    video.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});
+    await video.play();
+    running=true; $("camEmpty").style.display="none"; $("camBtn").textContent="■ Stop camera";
+    $("status").textContent="Show a sign and hold it for a second."; stepOn(1);
+    requestAnimationFrame(loop);
+  }catch(err){
+    $("status").textContent="Camera or model problem: "+err.message+". Allow camera access and use Chrome.";
+  }finally{ $("camBtn").disabled=false; }
+};
+
+let lastTime=-1;
+function loop(){
+  if(!running) return;
+  if(video.currentTime!==lastTime && video.videoWidth){
+    lastTime=video.currentTime;
+    canvas.width=video.videoWidth; canvas.height=video.videoHeight;
+    const now=performance.now();
+    const res=recognizer.recognizeForVideo(video,now);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const hands=(res.landmarks||[]).map((lm,i)=>{ const g=res.gestures?.[i]?.[0]; return {lm,palm:lm[9],gesture:g&&g.score>0.6?g.categoryName:null}; });
+    hands.sort((p,q)=>q.palm.x-p.palm.x);
+    const colors=["#0fb5a2","#7c5cff"];
+    hands.forEach((h,i)=>{ drawing.utils.drawConnectors(h.lm,drawing.conn,{color:colors[i],lineWidth:4}); drawing.utils.drawLandmarks(h.lm,{color:"#ffffff",fillColor:colors[i],radius:4}); });
+
+    let token=null, label;
+    if(hands.length) lastHand=now;
+    if(hands.length===2){
+      const [L,R]=hands, dist=Math.hypot(L.palm.x-R.palm.x,L.palm.y-R.palm.y), touching=dist<TOUCH;
+      ctx.strokeStyle=touching?"#22e08a":"rgba(255,255,255,.6)"; ctx.lineWidth=touching?8:3;
+      ctx.beginPath(); ctx.moveTo(L.palm.x*canvas.width,L.palm.y*canvas.height); ctx.lineTo(R.palm.x*canvas.width,R.palm.y*canvas.height); ctx.stroke();
+      const combo=COMBOS.find(c=>((L.gesture===c.a&&R.gesture===c.b)||(L.gesture===c.b&&R.gesture===c.a))&&(!c.touch||touching));
+      if(combo){ token=combo.id; label=LABEL[lang()][combo.id]+" · two hands"; } else label="Two hands";
+    } else if(hands.length===1){
+      const g=hands[0].gesture;
+      if(g&&SIGNS[g]){ token=SIGNS[g].id; label=LABEL[lang()][token]; } else label="Hand found";
+    } else label=glosses.length&&!built?"Pause…":"Show your hands";
+
+    if(token!==current){ current=token; since=now; }
+    const held=token?Math.min(1,(now-since)/HOLD):0;
+    $("meter").style.width=held*100+"%";
+    setBadge(label,hands.length>0);
+    if(token&&held>=1&&now-lastAdded>COOLDOWN){ addGloss(token,"sign"); lastAdded=now; since=now; }
+
+    // Pause = hands down: turn the sign words into a sentence.
+    const waiting = glosses.length && !built && !hands.length;
+    $("pauseRing").style.display = waiting ? "block" : "none";
+    if(waiting && now-lastHand>PAUSE){ rebuild(); lastBuild=now; }
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- speech in ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null, listening=false;
+$("micBtn").onclick=()=>{
+  if(!SR){ $("subs").textContent="Speech recognition isn't supported in this browser. Try Chrome."; return; }
+  if(listening){ rec.stop(); return; }
+  rec=new SR(); rec.lang=$("micLang").value; rec.interimResults=true; rec.continuous=true;
+  rec.onresult=e=>{
+    $("subs").classList.remove("idle");
+    let live="";
+    for(let k=e.resultIndex;k<e.results.length;k++){ const r=e.results[k]; if(r.isFinal) addMsg(r[0].transcript.trim(),"them"); else live+=r[0].transcript; }
+    $("subs").textContent=live||Array.from(e.results).slice(-1)[0][0].transcript;
+  };
+  rec.onend=()=>{ listening=false; $("micBtn").textContent="🎤 Start listening"; $("micBtn").classList.remove("rec"); };
+  rec.onerror=e=>{ $("subs").textContent="Microphone problem: "+e.error; };
+  rec.start(); listening=true; $("micBtn").textContent="■ Stop listening"; $("micBtn").classList.add("rec");
+};
+
+/* ---------- install as an app ---------- */
+let deferred=null;
+addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; $("installBtn").style.display="inline-flex"; });
+$("installBtn").onclick=async()=>{ if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred=null; $("installBtn").style.display="none"; };
+
+
+// test hook
+window.__sb={buildSentence};
+</script>
+</body>
+</html>

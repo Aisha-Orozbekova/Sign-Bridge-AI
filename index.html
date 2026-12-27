@@ -5,160 +5,136 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SignBridge AI — translator</title>
 <meta name="description" content="SignBridge AI: signs become sentences and voice, speech becomes subtitles. Works in the browser.">
-<meta name="theme-color" content="#0f2a5e">
+<meta name="theme-color" content="#221E66">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/brand.css">
 <style>
-:root{
-  color-scheme:light dark;
-  --bg:light-dark(#eef3fb,#0a1124);
-  --card:light-dark(#ffffff,#131c35);
-  --card2:light-dark(#f4f8fe,#0f1830);
-  --ink:light-dark(#0f1b3d,#eef3ff);
-  --mute:light-dark(#5a6784,#9fb0d0);
-  --line:light-dark(#dbe4f3,#24304e);
-  --navy:#0f2a5e; --teal:#0fb5a2; --tealD:light-dark(#0a7d71,#5fe0cf);
-  --violet:#7c5cff; --coral:#ff5a5f; --sun:#ffc23d;
-  --r:22px;
-}
+:root{color-scheme:light dark;
+ --bg:light-dark(#F2F3FA,#141136);--card:light-dark(#fff,#1f1b57);--card2:light-dark(#E6E8F5,#2b2670);--ink:light-dark(#221E66,#F2F3FA);--mute:light-dark(#55529a,#b9b7e6);--line:light-dark(#c9cbe6,#46419a);--act:light-dark(#221E66,#F7B32B);--actT:light-dark(#F2F3FA,#221E66)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,-apple-system,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-button,select,input,textarea{font:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-
-/* app bar */
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--navy);color:#fff}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.2px;color:#fff;text-decoration:none}
-.logo img{width:34px;height:34px;border-radius:10px}
-.bar .sp{flex:1}
-.bar select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 10px}
-.bar select option{color:#0f1b3d}
-.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:0;font-weight:700;background:var(--teal);color:#032b26}
-.pill.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
-#installBtn{display:none}
-
-main{max-width:1180px;margin:0 auto;padding:16px}
-.view{display:none}
-.view.on{display:block}
-@media(min-width:980px){
-  main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
-  .view.on{grid-column:1}
-  #convo{grid-column:2;grid-row:1 / span 4;position:sticky;top:76px}
-}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 10px 30px -22px rgba(15,42,94,.55)}
-.card + .card{margin-top:14px}
-h2{margin:0 0 4px;font-size:22px;letter-spacing:-.3px}
-.lead{margin:0 0 12px;color:var(--mute);font-size:15px}
-
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--text);padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+h2{margin:0;font:700 clamp(23px,2.4vw,31px)/1.15 var(--display);letter-spacing:-.035em}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 18px;background:var(--indigo);color:var(--wool)}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px/1 var(--display);letter-spacing:-.03em;color:inherit;text-decoration:none;--a:var(--marigold);--m:var(--sky)}
+.logo svg{width:36px;height:36px}
+.sp{flex:1}
+.bar select{background:none;border:2px solid #6863b8;border-radius:20px;padding:7px 10px;font-weight:700}
+.bar select option{color:#221E66;background:#fff}
+.pill{display:none;align-items:center;gap:7px;min-height:42px;padding:0 15px;border:0;border-radius:21px;background:var(--marigold);color:var(--indigo);font-weight:700}
+main{max-width:1240px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.card{padding:22px 18px}
+.lead{margin:8px 0 18px;max-width:56ch}
 /* camera */
-.cam{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#1b3a7a,#081128);aspect-ratio:4/3}
+.cam{position:relative;overflow:hidden;background:var(--madder);aspect-ratio:4/3;margin:0 -18px;--a:var(--marigold);--b:var(--madder);color:var(--wool)}
 .cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.camEmpty{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;color:#dfe8ff;padding:20px}
-.camEmpty .big{font-size:56px;line-height:1}
-.camEmpty p{margin:0;max-width:300px;color:#b8c7ea}
-.chip-live{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;background:rgba(8,17,40,.78);color:#fff;padding:7px 12px;border-radius:999px;font-weight:600;font-size:14px;backdrop-filter:blur(6px)}
-.dot{width:9px;height:9px;border-radius:50%;background:#8090b0}
-.live .dot{background:#22e08a;box-shadow:0 0 0 4px rgba(34,224,138,.25)}
-.hold{position:absolute;left:12px;right:12px;bottom:12px;height:8px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}
-.hold i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sun))}
-.pauseRing{position:absolute;right:12px;top:12px;background:rgba(8,17,40,.78);color:#fff;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;display:none}
-.camRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-.btn{white-space:nowrap;min-height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--navy);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:8px}
-.btn.teal{background:var(--teal);color:#032b26}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.coral{background:var(--coral);color:#fff}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.status{font-size:14px;color:var(--mute)}
-
-/* pipeline */
-.pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;margin:14px 0 6px}
-.step{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:center;font-size:13px;color:var(--mute);font-weight:600}
-.step b{display:block;color:var(--ink);font-size:14px}
-.step.on{border-color:var(--teal);color:var(--tealD);background:light-dark(#e6fbf8,#0d2a2a)}
-.arrow{color:var(--mute);font-weight:800}
-
-/* glosses */
-.label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
-.labelRow{display:flex;align-items:flex-end;gap:6px}.labelRow .sp{flex:1}
-.mini{min-height:34px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13px;margin-bottom:6px}
-.sentCard .row .btn:first-child{flex:1;justify-content:center}
-.glosses{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;padding:8px;border-radius:16px;background:var(--card2);border:1.5px dashed var(--line)}
-.g{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em;animation:pop .25s ease}
-.g.tap{background:var(--violet)}
-.g small{opacity:.7;font-weight:500}
-.placeholder{color:var(--mute);font-size:15px;align-self:center;padding:0 4px}
-@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-
-.sentCard{margin-top:12px;border-radius:18px;padding:14px;background:linear-gradient(135deg,light-dark(#e8fbf8,#0c2a2b),light-dark(#efeaff,#1c1840));border:1.5px solid light-dark(#bfeee7,#1f4d4b)}
-.sentCard .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tealD)}
-.sentence{font-size:28px;line-height:1.25;font-weight:800;letter-spacing:-.4px;margin:8px 0 12px;min-height:36px;outline:none;border-radius:10px}
-.sentence:empty::before{content:attr(data-ph);color:var(--mute);font-weight:600;font-size:18px}
-.sentence[contenteditable="true"]{background:var(--card);padding:6px 8px}
+.camEmpty{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end}
+.camEmpty .hands{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;min-height:0}
+.camEmpty .hands div{background:var(--b);position:relative;overflow:hidden}
+.camEmpty .hands svg{position:absolute;inset:44px 0 -8px;width:100%;height:calc(100% - 36px)}
+.camEmpty p{margin:0;background:var(--indigo);padding:11px 18px 24px;font-weight:500;font-size:16px}
+.chip-live{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:9px;background:var(--indigo);color:var(--wool);padding:6px 14px 6px 12px;border-radius:18px;font-weight:700;font-size:16px;z-index:2}
+.dot{width:11px;height:11px;border-radius:50%;background:#8b87cf}.live .dot{background:var(--sky)}
+.pauseRing{position:absolute;right:12px;top:12px;background:var(--marigold);color:var(--indigo);border-radius:18px;padding:6px 14px;font-weight:700;font-size:16px;display:none}
+.hold{position:absolute;left:0;right:0;bottom:0;height:12px;background:rgba(34,30,102,.55)}
+.hold i{display:block;height:100%;width:0;background:var(--marigold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;min-height:52px;padding:0 20px;border:0;border-radius:26px;background:var(--act);color:var(--actT);font-weight:700;--a:currentColor;--b:var(--act)}
+.btn.teal{background:var(--marigold);color:var(--indigo);--b:var(--marigold)}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line);--b:var(--card)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.camRow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px}
+.camRow .btn{flex:1 1 220px}
+.status{flex:1 1 220px;font-size:16px;color:var(--mute)}
+/* words and sentence */
+.labelRow{display:flex;align-items:center;gap:16px;margin:24px 0 8px}
+.label{font-weight:700;margin:26px 0 10px}.labelRow .label{margin:0}
+.mini{display:inline-flex;align-items:center;gap:6px;min-height:40px;border:0;background:none;font-weight:600;font-size:16px;padding:0;--a:currentColor}
+.glosses{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;align-items:center}
+.g{padding:8px 14px;border-radius:8px;background:var(--madder);color:#fff;font-weight:700;animation:pop .22s cubic-bezier(.3,1.6,.5,1)}
+.g.tap{background:var(--sky);color:var(--indigo)}
+.placeholder{color:var(--mute)}
+@keyframes pop{from{transform:scale(.7)}}
+.sentCard{margin:12px -18px 0;padding:20px 18px 22px;background:var(--indigo);color:var(--wool)}
+.sentence{font:700 clamp(25px,3vw,36px)/1.22 var(--display);letter-spacing:-.035em;margin:0 0 18px;min-height:1.22em;outline:none}
+.sentence:empty::before{content:attr(data-ph);font:500 18px/1.4 var(--text);letter-spacing:0;color:#b9b7e6}
+.sentence[contenteditable="true"]{box-shadow:0 5px 0 var(--marigold)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-
-.pad{display:flex;flex-wrap:wrap;gap:8px}
-.word{min-height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
-.word:hover{border-color:var(--violet)}
-details{margin-top:12px}
-summary{cursor:pointer;font-weight:700;color:var(--ink)}
-.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px;font-size:14px;color:var(--mute)}
-.legend b{color:var(--ink)}
-.note{font-size:13px;color:var(--mute);margin:10px 0 0}
-
-/* listen */
-.subs{min-height:180px;font-size:30px;line-height:1.3;font-weight:700;padding:16px;border-radius:18px;background:var(--card2);margin:10px 0}
-.subs.idle{color:var(--mute);font-size:20px;font-weight:600}
-.micBig{width:100%;min-height:64px;font-size:19px;justify-content:center}
-.rec{background:var(--coral)!important;color:#fff!important}
-textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:16px;background:var(--card2);color:var(--ink);padding:14px;font-size:20px;resize:vertical}
-
+.sentCard .btn{background:var(--marigold);color:var(--indigo);--b:var(--marigold)}
+.sentCard .btn:first-child{flex:1}
+.sentCard .btn.ghost{background:none;color:var(--wool);border-color:#6863b8;padding:0 16px;--b:var(--indigo)}
+.pad{display:flex;flex-wrap:wrap;gap:2px;margin:0 -18px}
+.word{flex:1 0 98px;border:0;background:var(--card2);min-height:88px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:7px;font-weight:600;font-size:15px;line-height:1.15;text-align:center;--a:var(--ink);--b:var(--card2);overflow-wrap:anywhere}
+.word svg{width:36px;height:36px}
+.word:hover,.word:active{background:var(--sky);color:var(--indigo);--a:var(--indigo);--b:var(--sky)}
+details{margin-top:24px}summary{cursor:pointer;font-weight:700;padding:8px 0}
+.legend{display:flex;flex-wrap:wrap;margin:8px -18px 0}
+.legend div{flex:1 0 104px;background:var(--b);color:var(--t);position:relative;height:150px;overflow:hidden}
+.legend b{position:absolute;left:9px;top:7px;font-size:14px;line-height:1.15;z-index:1;right:6px}
+.legend svg{position:absolute;inset:34px 0 -6px;width:100%;height:calc(100% - 28px)}
+.note{font-size:16px;color:var(--mute);margin:16px 0 0;max-width:62ch}
+/* listen, type */
+.subs{min-height:230px;margin:14px -18px 16px;padding:22px 18px;background:var(--sky);color:#221E66;font:700 clamp(27px,3.4vw,40px)/1.22 var(--display);letter-spacing:-.035em;overflow-wrap:anywhere}
+.subs.idle{font:500 20px/1.45 var(--text);letter-spacing:0}
+.micBig{width:100%;min-height:64px;border-radius:32px;font-size:19px}
+.rec{background:var(--madder)!important;color:#fff!important}
+#micLang{width:100%;min-height:50px;border-radius:25px;border:2px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
+textarea{display:block;width:calc(100% + 36px);margin:0 -18px 16px;min-height:210px;border:0;background:var(--card2);padding:20px 18px;font-size:23px;line-height:1.4;resize:vertical;border-radius:0}
+textarea:focus-visible{outline-offset:-4px}
 /* help */
-.sosBtn{width:100%;min-height:120px;border:0;border-radius:24px;background:var(--coral);color:#fff;font-size:26px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 14px 30px -14px rgba(255,90,95,.9)}
-.sosBtn small{font-size:15px;font-weight:600;opacity:.9}
-.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
-.qb{min-height:76px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:16px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:4px}
-.qb span{font-size:24px}
-
-/* show screen */
-.show{position:fixed;inset:0;z-index:50;background:var(--navy);color:#fff;display:none;flex-direction:column;justify-content:center;padding:28px;text-align:center}
+#v-help .card{padding-top:0}
+.sosBtn{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:end;width:calc(100% + 36px);margin:0 -18px;min-height:210px;border:0;background:var(--madder);color:#fff;text-align:left;padding:22px 6px 0 18px;overflow:hidden;--a:var(--marigold);--b:var(--madder)}
+.sosBtn strong{align-self:start;font:700 clamp(29px,3.6vw,44px)/1.08 var(--display);letter-spacing:-.04em}
+.sosBtn small{display:block;font:500 17px/1.4 var(--text);letter-spacing:0;margin:12px 0 18px}
+.sosBtn svg{width:150px;height:188px;display:block}
+.sosBtn:active{background:#a81535;--b:#a81535}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 -18px}
+.qb{border:0;background:var(--b);color:var(--a);padding:18px;min-height:148px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-weight:700;font-size:18px;line-height:1.25}
+.qb svg{width:46px;height:46px}
+.sosBtn:focus-visible,.qb:focus-visible,.word:focus-visible{outline-offset:-5px;outline-color:var(--wool)}
+/* full-screen message */
+.show{position:fixed;inset:0;z-index:50;background:var(--marigold);color:var(--indigo);display:none;flex-direction:column;justify-content:center;padding:28px}
 .show.on{display:flex}
-.show p{font-size:clamp(34px,8vw,64px);line-height:1.15;font-weight:800;margin:0 0 26px}
-.show .btn{align-self:center;background:#fff;color:var(--navy)}
-
+.show p{font:700 clamp(36px,9vw,92px)/1.1 var(--display);letter-spacing:-.045em;margin:0 0 34px;overflow-wrap:anywhere}
+.show .btn{align-self:flex-start;background:var(--indigo);color:var(--wool)}
 /* conversation */
-#convo h2{display:flex;align-items:center;gap:8px}
-.feed{display:flex;flex-direction:column;gap:10px;max-height:62vh;overflow:auto;padding:4px 2px}
-.msg{max-width:88%;padding:10px 14px;border-radius:18px;font-size:17px;line-height:1.35}
-.msg .who{display:block;font-size:12px;font-weight:700;opacity:.75;margin-bottom:2px}
-.msg.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:6px}
-.msg.them{align-self:flex-start;background:light-dark(#e3f7f4,#0f2c2d);color:var(--ink);border-bottom-left-radius:6px}
-.empty{color:var(--mute);font-size:15px;padding:18px;text-align:center;border:1.5px dashed var(--line);border-radius:16px}
-
-/* bottom nav */
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-nav.tabs button{border:0;background:transparent;color:var(--mute);font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px}
-nav.tabs button .ic{font-size:22px;line-height:1}
-nav.tabs button[aria-selected="true"]{color:var(--tealD);background:light-dark(#e6fbf8,#0d2a2a)}
-nav.tabs button.sos[aria-selected="true"]{color:var(--coral);background:light-dark(#ffecec,#3a1720)}
+#convo{padding-top:28px}
+.feed{display:flex;flex-direction:column;gap:10px;margin-top:16px;max-height:60vh;overflow:auto}
+.msg{max-width:86%;padding:11px 16px 13px;font-size:18px;line-height:1.35;font-weight:500}
+.msg .who{display:block;font-size:15px;font-weight:700}
+.msg.me{align-self:flex-end;background:var(--madder);color:#fff;border-radius:20px 20px 4px 20px}
+.msg.them{align-self:flex-start;background:var(--sky);color:#221E66;border-radius:20px 20px 20px 4px}
+.empty{color:var(--mute)}
+#feedClear{margin-top:14px}
+.feed:has(.empty)+.row{display:none}
+/* tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--indigo);color:var(--wool);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{border:0;background:none;font-weight:600;font-size:14px;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;--a:currentColor;--b:var(--indigo)}
+nav.tabs svg{width:29px;height:29px}
+nav.tabs button[aria-selected="true"]{background:var(--marigold);color:var(--indigo);--b:var(--marigold)}
+nav.tabs button.sos[aria-selected="true"]{background:var(--madder);color:#fff;--b:var(--madder)}
+nav.tabs button:focus-visible{outline-offset:-5px}
 @media(min-width:980px){
-  nav.tabs{position:sticky;top:64px;bottom:auto;max-width:1180px;margin:12px auto 0;border:1px solid var(--line);border-radius:18px;grid-template-columns:repeat(4,minmax(0,160px));justify-content:start;gap:6px;padding:6px}
-  nav.tabs button{flex-direction:row;justify-content:center;font-size:15px;gap:8px;padding:10px 0}
-  body{padding-bottom:30px}
+ body{padding-bottom:0}
+ nav.tabs{position:sticky;top:62px;bottom:auto;border-top:1px solid #46419a}
+ nav.tabs button{flex-direction:row;font-size:17px;min-height:56px;gap:10px}nav.tabs svg{width:26px;height:26px}
+ main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 44px;padding:30px 28px 60px;align-items:start}
+ .card{padding:0}.view.on{grid-column:1}#convo{grid-column:2;grid-row:1;position:sticky;top:148px;padding:26px;background:var(--card2);min-height:340px}
+ .cam,.pad,.legend,.quick{margin-left:0;margin-right:0}.sentCard{margin-left:0;margin-right:0;padding:24px}.subs{margin:14px 0 16px;padding:26px}textarea{width:100%;margin:0 0 16px}.sosBtn{width:100%;margin:0;padding-left:26px}
+ .cam{aspect-ratio:16/10}.camRow .btn{flex:0 1 auto}.quick{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media(max-width:420px){.sentence{font-size:24px}.pipe .step{font-size:11px;padding:6px}.step b{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="bar">
-  <a class="logo" href="site/" title="About the project"><img src="icons/icon.svg" alt="">SignBridge</a>
+  <a class="logo" href="site/" title="About the project"><svg aria-hidden="true"><use href="assets/art.svg#i-mark"/></svg>SignBridge</a>
   <span class="sp"></span>
-  <button class="pill" id="installBtn">⬇ Install</button>
+  <button class="pill" id="installBtn"><svg class="ic" aria-hidden="true"><use href="assets/art.svg#i-install"/></svg>Install</button>
   <select id="lang" aria-label="Voice and sentence language">
     <option value="en">EN</option>
     <option value="ru">RU</option>
@@ -166,10 +142,10 @@ nav.tabs button.sos[aria-selected="true"]{color:var(--coral);background:light-da
 </header>
 
 <nav class="tabs" role="tablist" aria-label="Modes">
-  <button role="tab" aria-selected="true" data-v="signs"><span class="ic" aria-hidden="true">🤟</span>Signs</button>
-  <button role="tab" aria-selected="false" data-v="listen"><span class="ic" aria-hidden="true">👂</span>Listen</button>
-  <button role="tab" aria-selected="false" data-v="type"><span class="ic" aria-hidden="true">⌨️</span>Type</button>
-  <button role="tab" aria-selected="false" data-v="help" class="sos"><span class="ic" aria-hidden="true">🆘</span>Help</button>
+  <button role="tab" aria-selected="true" data-v="signs"><svg class="" aria-hidden="true"><use href="assets/art.svg#h-ily"/></svg>Signs</button>
+  <button role="tab" aria-selected="false" data-v="listen"><svg class="" aria-hidden="true"><use href="assets/art.svg#i-ear"/></svg>Listen</button>
+  <button role="tab" aria-selected="false" data-v="type"><svg class="" aria-hidden="true"><use href="assets/art.svg#i-keys"/></svg>Type</button>
+  <button role="tab" aria-selected="false" data-v="help" class="sos"><svg class="" aria-hidden="true"><use href="assets/art.svg#i-sos"/></svg>Help</button>
 </nav>
 
 <main>
@@ -182,7 +158,7 @@ nav.tabs button.sos[aria-selected="true"]{color:var(--coral);background:light-da
         <video id="video" playsinline muted></video>
         <canvas id="canvas"></canvas>
         <div class="camEmpty" id="camEmpty">
-          <div class="big" aria-hidden="true">🤟</div>
+          <div class="hands" aria-hidden="true"><div style="--a:#C61F43;--b:#F7B32B"><svg class="" aria-hidden="true"><use href="assets/art.svg#h-palm"/></svg></div><div style="--a:#F2F3FA;--b:#221E66"><svg class="" aria-hidden="true"><use href="assets/art.svg#h-help"/></svg></div><div style="--a:#221E66;--b:#2FB4B2"><svg class="" aria-hidden="true"><use href="assets/art.svg#h-two"/></svg></div></div>
           <p>Your camera stays on this device. Nothing is recorded or sent.</p>
         </div>
         <div class="chip-live" id="badge"><span class="dot"></span><span id="badgeText">Camera off</span></div>
@@ -190,30 +166,24 @@ nav.tabs button.sos[aria-selected="true"]{color:var(--coral);background:light-da
         <div class="hold"><i id="meter"></i></div>
       </div>
       <div class="camRow">
-        <button class="btn teal" id="camBtn">📷 Start camera</button>
+        <button class="btn teal" id="camBtn"><svg class="ic" aria-hidden="true"><use href="assets/art.svg#i-camera"/></svg>Start camera</button>
         <span class="status" id="status">The AI model loads when you start.</span>
       </div>
 
-      <div class="pipe" aria-label="How a sentence is made">
-        <div class="step" id="st1"><b>1 · Signs</b>camera</div><span class="arrow" aria-hidden="true">→</span>
-        <div class="step" id="st2"><b>2 · Words</b>sign words</div><span class="arrow" aria-hidden="true">→</span>
-        <div class="step" id="st3"><b>3 · Sentence</b>grammar AI</div>
-      </div>
-
-      <div class="labelRow"><div class="label">Sign words</div><span class="sp"></span><button class="mini" id="undoBtn">↩ Undo</button><button class="mini" id="clearBtn">✕ Clear</button></div>
+      <div class="labelRow"><div class="label">Sign words</div><span class="sp"></span><button class="mini" id="undoBtn"><svg class="ic" aria-hidden="true"><use href="assets/art.svg#i-undo"/></svg>Undo</button><button class="mini" id="clearBtn"><svg class="ic" aria-hidden="true"><use href="assets/art.svg#i-close"/></svg>Clear</button></div>
       <div class="glosses" id="glosses" aria-live="polite"><span class="placeholder">Signs you show appear here</span></div>
 
       <div class="sentCard">
-        <span class="tag">✨ Sentence</span>
-        <div class="sentence" id="sentence" data-ph="Your sentence will appear here" aria-live="polite"></div>
+        
+        <div class="sentence" id="sentence" data-ph="Your sentence appears here. Check it before you play it." aria-live="polite"></div>
         <div class="row">
-          <button class="btn" id="speakBtn" disabled>🔊 Speak</button>
-          <button class="btn ghost" id="showBtn" disabled>🖥 Show</button>
-          <button class="btn ghost" id="editBtn" disabled>✏️ Edit</button>
+          <button class="btn" id="speakBtn" disabled><svg class="ic" aria-hidden="true"><use href="assets/art.svg#i-speak"/></svg>Speak</button>
+          <button class="btn ghost" id="showBtn" disabled><svg class="ic" aria-hidden="true"><use href="assets/art.svg#i-show"/></svg>Show</button>
+          <button class="btn ghost" id="editBtn" disabled><svg class="ic" aria-hidden="true"><use href="assets/art.svg#i-edit"/></svg>Edit</button>
         </div>
       </div>
 
-      <div class="label">Word pad · words we haven't trained yet</div>
+      <div class="label">Words the camera can't read yet</div>
       <div class="pad" id="pad"></div>
 
       <details>
@@ -229,13 +199,13 @@ nav.tabs button.sos[aria-selected="true"]{color:var(--coral);background:light-da
     <div class="card">
       <h2 id="h-listen">Live subtitles</h2>
       <p class="lead">The hearing person speaks. Their words appear here in large text.</p>
-      <select id="micLang" aria-label="Speech language" class="btn ghost" style="width:100%">
+      <select id="micLang" aria-label="Speech language" >
         <option value="ru-RU">Русский</option>
         <option value="en-US">English</option>
         <option value="ky-KG">Кыргызча (beta)</option>
       </select>
       <div class="subs idle" id="subs" aria-live="polite">Press the button and let the other person talk.</div>
-      <button class="btn teal micBig" id="micBtn">🎤 Start listening</button>
+      <button class="btn teal micBig" id="micBtn"><svg class="ic" aria-hidden="true"><use href="assets/art.svg#i-mic"/></svg>Start listening</button>
       <p class="note">Speech recognition is done by your browser. Kyrgyz works less well than Russian for now.</p>
     </div>
   </section>
@@ -247,8 +217,8 @@ nav.tabs button.sos[aria-selected="true"]{color:var(--coral);background:light-da
       <p class="lead">Write anything, and the phone says it out loud.</p>
       <textarea id="typed" placeholder="Type what you want to say…"></textarea>
       <div class="row" style="margin-top:10px">
-        <button class="btn teal" id="typedBtn">🔊 Say it</button>
-        <button class="btn ghost" id="typedShow">🖥 Show</button>
+        <button class="btn teal" id="typedBtn"><svg class="ic" aria-hidden="true"><use href="assets/art.svg#i-speak"/></svg>Say it</button>
+        <button class="btn ghost" id="typedShow"><svg class="ic" aria-hidden="true"><use href="assets/art.svg#i-show"/></svg>Show</button>
       </div>
     </div>
   </section>
@@ -256,9 +226,7 @@ nav.tabs button.sos[aria-selected="true"]{color:var(--coral);background:light-da
   <!-- HELP -->
   <section class="view" id="v-help" aria-labelledby="h-help">
     <div class="card">
-      <h2 id="h-help">Help, fast</h2>
-      <p class="lead">One tap says it out loud and shows it in big letters.</p>
-      <button class="sosBtn" id="sosBtn">🆘 I need help<small>I can't hear. Please help me.</small></button>
+      <button class="sosBtn" id="sosBtn"><strong id="h-help">I need help<small>Says it out loud and shows it in big letters.</small></strong><svg class="" aria-hidden="true"><use href="assets/art.svg#h-palm"/></svg></button>
       <div class="quick" id="quick"></div>
       <p class="note">In an emergency, don't rely on the app alone: ask someone nearby to call emergency services.</p>
     </div>
@@ -266,8 +234,8 @@ nav.tabs button.sos[aria-selected="true"]{color:var(--coral);background:light-da
 
   <!-- CONVERSATION -->
   <aside class="card" id="convo" aria-labelledby="h-convo">
-    <h2 id="h-convo">💬 Conversation</h2>
-    <p class="lead">Everything said on both sides, in one place.</p>
+    <h2 id="h-convo">Conversation</h2>
+    <p class="lead" style="margin-bottom:0">Both sides, in one place.</p>
     <div class="feed" id="feed"><div class="empty">Spoken sentences and subtitles appear here.</div></div>
     <div class="row" style="margin-top:10px"><button class="btn ghost" id="feedClear">Clear conversation</button></div>
   </aside>
@@ -280,28 +248,32 @@ nav.tabs button.sos[aria-selected="true"]{color:var(--coral);background:light-da
 
 <script type="module">
 const $ = id => document.getElementById(id);
+const art = (id, c = "ic") => `<svg class="${c}" aria-hidden="true"><use href="assets/art.svg#${id}"/></svg>`;
+const M = "#C61F43", I = "#221E66", K = "#2FB4B2", Y = "#F7B32B", W = "#F2F3FA";
+const PAIRS = [[M,Y,I],[W,I,W],[I,K,I],[Y,M,W],[I,Y,I],[M,W,I]]; // hand, ground, text
 
 /* ---------- vocabulary ---------- */
 // Signs the demo recognizes (MediaPipe hand shapes stand in for real signs).
 const SIGNS = {
-  Open_Palm:   { id:"HELLO",  hint:"open palm ✋" },
-  Thumb_Up:    { id:"YES",    hint:"thumb up 👍" },
-  Thumb_Down:  { id:"NO",     hint:"thumb down 👎" },
-  Closed_Fist: { id:"HELP",   hint:"fist ✊" },
-  Victory:     { id:"THANKS", hint:"two fingers ✌️" },
-  Pointing_Up: { id:"WAIT",   hint:"index up ☝️" },
-  ILoveYou:    { id:"LOVE",   hint:"🤟" }
+  Open_Palm:   { id:"HELLO",  hint:"h-palm" },
+  Thumb_Up:    { id:"YES",    hint:"h-up" },
+  Thumb_Down:  { id:"NO",     hint:"h-down" },
+  Closed_Fist: { id:"HELP",   hint:"h-fist" },
+  Victory:     { id:"THANKS", hint:"h-two" },
+  Pointing_Up: { id:"WAIT",   hint:"h-point" },
+  ILoveYou:    { id:"LOVE",   hint:"h-ily" }
 };
 const COMBOS = [
-  { a:"Closed_Fist", b:"Open_Palm",   touch:true,  id:"HELP_ME",    hint:"fist on palm ✊+✋" },
-  { a:"Pointing_Up", b:"Pointing_Up", touch:true,  id:"MEET",       hint:"index fingers meet ☝️+☝️" },
-  { a:"Open_Palm",   b:"Open_Palm",   touch:false, id:"HELLO_ALL",  hint:"two palms ✋+✋" },
-  { a:"Thumb_Up",    b:"Thumb_Up",    touch:false, id:"GOOD",       hint:"two thumbs up 👍+👍" },
-  { a:"Thumb_Down",  b:"Thumb_Down",  touch:false, id:"BAD",        hint:"two thumbs down 👎+👎" },
-  { a:"Victory",     b:"Victory",     touch:false, id:"THANKS_MUCH",hint:"two ✌️+✌️" }
+  { a:"Closed_Fist", b:"Open_Palm",   touch:true,  id:"HELP_ME",    hint:"h-help" },
+  { a:"Pointing_Up", b:"Pointing_Up", touch:true,  id:"MEET",       hint:"h-points" },
+  { a:"Open_Palm",   b:"Open_Palm",   touch:false, id:"HELLO_ALL",  hint:"h-palms" },
+  { a:"Thumb_Up",    b:"Thumb_Up",    touch:false, id:"GOOD",       hint:"h-ups" },
+  { a:"Thumb_Down",  b:"Thumb_Down",  touch:false, id:"BAD",        hint:"h-downs" },
+  { a:"Victory",     b:"Victory",     touch:false, id:"THANKS_MUCH",hint:"h-twos" }
 ];
 const TOUCH = 0.18;
 // Words on the pad, for signs the model doesn't know yet.
+const PADART = {I:"i-me",NEED:"i-need",WHERE:"i-where",CALL:"i-phone",PAIN:"i-pain",DOCTOR:"i-doctor",PHARMACY:"i-bottle",MEDICINE:"i-pill",WATER:"i-water",TOILET:"i-toilet",AMBULANCE:"i-ambulance",HOSPITAL:"i-hospital",POLICE:"i-police"};
 const PAD = ["I","NEED","WHERE","CALL","PAIN","DOCTOR","PHARMACY","MEDICINE","WATER","TOILET","AMBULANCE","HOSPITAL","POLICE"];
 
 // Gloss labels shown on chips.
@@ -372,20 +344,17 @@ function buildSentence(ids, l){
 const lang = () => $("lang").value;
 let glosses = [];           // [{id, src:'sign'|'pad'}]
 let built = "", builtFor = 0;
-const stepOn = n => ["st1","st2","st3"].forEach((s,k)=>$(s).classList.toggle("on",k<n));
 
 function renderGlosses(){
   const L = LABEL[lang()];
   $("glosses").innerHTML = glosses.length
     ? glosses.map(g=>`<span class="g ${g.src==="pad"?"tap":""}">${L[g.id]||g.id}</span>`).join("")
     : `<span class="placeholder">Signs you show appear here</span>`;
-  stepOn(glosses.length?2:(running?1:0));
 }
 function setSentence(s){
   built=s; builtFor=glosses.length;
   $("sentence").textContent=s;
   ["speakBtn","showBtn","editBtn"].forEach(b=>$(b).disabled=!s);
-  if(s) stepOn(3);
 }
 function rebuild(){ setSentence(glosses.length?buildSentence(glosses.map(g=>g.id),lang()):""); }
 function addGloss(id,src){
@@ -405,7 +374,7 @@ function addMsg(text,who){
   if(!text) return;
   const f=$("feed"); f.querySelector(".empty")?.remove();
   const d=document.createElement("div"); d.className="msg "+(who==="me"?"me":"them");
-  d.innerHTML=`<span class="who">${who==="me"?"🤟 Signer":"👂 Hearing person"}</span>`;
+  d.innerHTML=`<span class="who">${who==="me"?"Signer":"Speaker"}</span>`;
   d.append(document.createTextNode(text)); f.append(d); f.scrollTop=f.scrollHeight;
 }
 function showBig(text){ if(!text) return; $("showText").textContent=text; $("show").classList.add("on"); $("showClose").focus(); }
@@ -413,18 +382,18 @@ $("showClose").onclick=()=>$("show").classList.remove("on");
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("show").classList.remove("on"); });
 
 /* ---------- UI wiring ---------- */
-$("pad").innerHTML = PAD.map(w=>`<button class="word" data-w="${w}">${LABEL.en[w]}</button>`).join("");
-const relabelPad=()=>$("pad").querySelectorAll("button").forEach(b=>b.textContent=LABEL[lang()][b.dataset.w]);
+$("pad").innerHTML = PAD.map(w=>`<button class="word" data-w="${w}">${art(PADART[w], "")}<span>${LABEL.en[w]}</span></button>`).join("");
+const relabelPad=()=>$("pad").querySelectorAll("button").forEach(b=>b.lastChild.textContent=LABEL[lang()][b.dataset.w]);
 $("pad").onclick=e=>{ const b=e.target.closest("button"); if(b) addGloss(b.dataset.w,"pad"); };
-$("legend").innerHTML = Object.values(SIGNS).map(s=>`<span><b>${LABEL.en[s.id]}</b> — ${s.hint}</span>`).join("")
-  + COMBOS.map(c=>`<span><b>${LABEL.en[c.id]}</b> — ${c.hint}</span>`).join("");
+const renderLegend = () => { $("legend").innerHTML = [...Object.values(SIGNS), ...COMBOS].map((x, i) => { const [a, b, t] = PAIRS[i % PAIRS.length]; return `<div style="--a:${a};--b:${b};--t:${t}"><b>${LABEL[lang()][x.id]}</b>${art(x.hint, "")}</div>`; }).join(""); };
+renderLegend();
 
 $("speakBtn").onclick=()=>{ const s=$("sentence").textContent.trim(); speak(s,lang()); addMsg(s,"me"); glosses=[]; renderGlosses(); setSentence(""); $("sentence").contentEditable="false"; };
 $("showBtn").onclick=()=>showBig($("sentence").textContent.trim());
-$("editBtn").onclick=()=>{ const s=$("sentence"); const on=s.contentEditable!=="true"; s.contentEditable=on?"true":"false"; $("editBtn").textContent=on?"✓ Done":"✏️ Edit"; if(on) s.focus(); };
+$("editBtn").onclick=()=>{ const s=$("sentence"); const on=s.contentEditable!=="true"; s.contentEditable=on?"true":"false"; $("editBtn").innerHTML=on?art("i-check")+"Done":art("i-edit")+"Edit"; if(on) s.focus(); };
 $("undoBtn").onclick=()=>{ glosses.pop(); renderGlosses(); rebuild(); };
 $("clearBtn").onclick=()=>{ glosses=[]; renderGlosses(); setSentence(""); };
-$("lang").onchange=()=>{ renderGlosses(); relabelPad(); if(built) rebuild(); renderQuick(); };
+$("lang").onchange=()=>{ renderGlosses(); relabelPad(); renderLegend(); if(built) rebuild(); renderQuick(); };
 $("feedClear").onclick=()=>{ $("feed").innerHTML='<div class="empty">Spoken sentences and subtitles appear here.</div>'; };
 
 // tabs
@@ -440,14 +409,15 @@ $("typedShow").onclick=()=>showBig($("typed").value.trim());
 
 // help
 const QUICK=[
-  {i:"🚑",en:"Please call an ambulance.",ru:"Пожалуйста, вызовите скорую помощь."},
-  {i:"✍️",en:"I can't hear. Please write to me.",ru:"Я не слышу. Напишите мне, пожалуйста."},
-  {i:"💊",en:"I need medicine.",ru:"Мне нужно лекарство."},
-  {i:"🩺",en:"I need a doctor.",ru:"Мне нужен врач."},
-  {i:"🐢",en:"Please speak slowly and face me.",ru:"Говорите медленно и смотрите на меня, пожалуйста."},
-  {i:"🙏",en:"Thank you!",ru:"Спасибо!"}
+  {i:"i-ambulance",en:"Please call an ambulance.",ru:"Пожалуйста, вызовите скорую помощь."},
+  {i:"i-edit",en:"I can't hear. Please write to me.",ru:"Я не слышу. Напишите мне, пожалуйста."},
+  {i:"i-pill",en:"I need medicine.",ru:"Мне нужно лекарство."},
+  {i:"i-doctor",en:"I need a doctor.",ru:"Мне нужен врач."},
+  {i:"i-ear",en:"Please speak slowly and face me.",ru:"Говорите медленно и смотрите на меня, пожалуйста."},
+  {i:"i-need",en:"Thank you!",ru:"Спасибо!"}
 ];
-function renderQuick(){ $("quick").innerHTML=QUICK.map((q,k)=>`<button class="qb" data-k="${k}"><span aria-hidden="true">${q.i}</span>${q[lang()]}</button>`).join(""); }
+const QC=[[I,Y],[W,I],[I,K],[I,"#F5A3B5"],[I,Y],[W,I]];
+function renderQuick(){ $("quick").innerHTML=QUICK.map((q,k)=>`<button class="qb" data-k="${k}" style="--a:${QC[k][0]};--b:${QC[k][1]}">${art(q.i,"")}<span>${q[lang()]}</span></button>`).join(""); }
 renderQuick();
 $("quick").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; const t=QUICK[b.dataset.k][lang()]; speak(t,lang()); addMsg(t,"me"); showBig(t); };
 $("sosBtn").onclick=()=>{ const t=lang()==="ru"?"Я не слышу. Мне нужна помощь. Помогите мне, пожалуйста.":"I can't hear. I need help. Please help me."; speak(t,lang()); addMsg(t,"me"); showBig(t); };
@@ -470,14 +440,14 @@ async function loadModel(){
 }
 function setBadge(t,live){ $("badgeText").textContent=t; $("badge").classList.toggle("live",!!live); }
 $("camBtn").onclick=async()=>{
-  if(running){ video.srcObject?.getTracks().forEach(t=>t.stop()); running=false; $("camBtn").textContent="📷 Start camera"; setBadge("Camera off"); $("camEmpty").style.display=""; renderGlosses(); return; }
+  if(running){ video.srcObject?.getTracks().forEach(t=>t.stop()); running=false; $("camBtn").innerHTML=art("i-camera")+"Start camera"; setBadge("Camera off"); $("camEmpty").style.display=""; renderGlosses(); return; }
   try{
     $("camBtn").disabled=true;
     if(!recognizer) await loadModel();
     video.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});
     await video.play();
-    running=true; $("camEmpty").style.display="none"; $("camBtn").textContent="■ Stop camera";
-    $("status").textContent="Show a sign and hold it for a second."; stepOn(1);
+    running=true; $("camEmpty").style.display="none"; $("camBtn").innerHTML=art("i-stop")+"Stop camera";
+    $("status").textContent="Show a sign and hold it for a second.";
     requestAnimationFrame(loop);
   }catch(err){
     $("status").textContent="Camera or model problem: "+err.message+". Allow camera access and use Chrome.";
@@ -495,14 +465,14 @@ function loop(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
     const hands=(res.landmarks||[]).map((lm,i)=>{ const g=res.gestures?.[i]?.[0]; return {lm,palm:lm[9],gesture:g&&g.score>0.6?g.categoryName:null}; });
     hands.sort((p,q)=>q.palm.x-p.palm.x);
-    const colors=["#0fb5a2","#7c5cff"];
+    const colors=[Y,K];
     hands.forEach((h,i)=>{ drawing.utils.drawConnectors(h.lm,drawing.conn,{color:colors[i],lineWidth:4}); drawing.utils.drawLandmarks(h.lm,{color:"#ffffff",fillColor:colors[i],radius:4}); });
 
     let token=null, label;
     if(hands.length) lastHand=now;
     if(hands.length===2){
       const [L,R]=hands, dist=Math.hypot(L.palm.x-R.palm.x,L.palm.y-R.palm.y), touching=dist<TOUCH;
-      ctx.strokeStyle=touching?"#22e08a":"rgba(255,255,255,.6)"; ctx.lineWidth=touching?8:3;
+      ctx.strokeStyle=touching?Y:"rgba(255,255,255,.6)"; ctx.lineWidth=touching?8:3;
       ctx.beginPath(); ctx.moveTo(L.palm.x*canvas.width,L.palm.y*canvas.height); ctx.lineTo(R.palm.x*canvas.width,R.palm.y*canvas.height); ctx.stroke();
       const combo=COMBOS.find(c=>((L.gesture===c.a&&R.gesture===c.b)||(L.gesture===c.b&&R.gesture===c.a))&&(!c.touch||touching));
       if(combo){ token=combo.id; label=LABEL[lang()][combo.id]+" · two hands"; } else label="Two hands";
@@ -538,15 +508,17 @@ $("micBtn").onclick=()=>{
     for(let k=e.resultIndex;k<e.results.length;k++){ const r=e.results[k]; if(r.isFinal) addMsg(r[0].transcript.trim(),"them"); else live+=r[0].transcript; }
     $("subs").textContent=live||Array.from(e.results).slice(-1)[0][0].transcript;
   };
-  rec.onend=()=>{ listening=false; $("micBtn").textContent="🎤 Start listening"; $("micBtn").classList.remove("rec"); };
+  rec.onend=()=>{ listening=false; $("micBtn").innerHTML=art("i-mic")+"Start listening"; $("micBtn").classList.remove("rec"); };
   rec.onerror=e=>{ $("subs").textContent="Microphone problem: "+e.error; };
-  rec.start(); listening=true; $("micBtn").textContent="■ Stop listening"; $("micBtn").classList.add("rec");
+  rec.start(); listening=true; $("micBtn").innerHTML=art("i-stop")+"Stop listening"; $("micBtn").classList.add("rec");
 };
 
 /* ---------- install as an app ---------- */
 let deferred=null;
 addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; $("installBtn").style.display="inline-flex"; });
 $("installBtn").onclick=async()=>{ if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred=null; $("installBtn").style.display="none"; };
+
+
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 // test hook
